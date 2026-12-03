@@ -1,0 +1,20 @@
+### 1. List all tools (nee 4 kanipinchali)
+POST http://localhost:4004/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc":"2.0","id":1,"method":"tools/list"}
+
+### 2. Call get_holidays
+POST http://localhost:4004/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_holidays","arguments":{"location":"India"}}}
+
+### 3. Call search_policy
+POST http://localhost:4004/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"search_policy","arguments":{"query":"maternity leave","topK":1}}}

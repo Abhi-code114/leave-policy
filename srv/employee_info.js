@@ -1,6 +1,7 @@
 const { McpServer } = require("@modelcontextprotocol/sdk/server/mcp.js");
 const { StreamableHTTPServerTransport } = require("@modelcontextprotocol/sdk/server/streamableHttp.js");
 const { z } = require("zod");
+const { registerPolicyTools } = require("./policy_tools");
 const app = cds.app;
 function createServer() {
     //const db = await cds.connect.to("db");
@@ -262,6 +263,7 @@ function createServer() {
             }
         }
     );
+    registerPolicyTools(server);
 
     return server;
 }
