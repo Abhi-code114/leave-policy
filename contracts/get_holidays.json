@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "get_holidays",
+  "type": "object",
+  "properties": {
+    "location": { "type": "string", "default": "India" },
+    "year": { "type": "number" }
+  },
+  "additionalProperties": false
+}
