@@ -1,9 +1,0 @@
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "get_onboarding_checklist",
-  "type": "object",
-  "properties": {
-    "role": { "type": "string" }
-  },
-  "additionalProperties": false
-}
