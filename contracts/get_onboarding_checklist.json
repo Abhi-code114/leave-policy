@@ -1,9 +1,26 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "get_onboarding_checklist",
-  "type": "object",
-  "properties": {
-    "role": { "type": "string" }
+  "name": "get_onboarding_checklist",
+  "version": "1.0.0",
+  "server": "people-policy-mcp",
+  "owner": "Sruthi",
+  "description": "Returns the onboarding steps for a new joiner.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "role": { "type": "string" }
+    }
   },
-  "additionalProperties": false
+  "outputSchema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "step":        { "type": "number" },
+        "title":       { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["step", "title", "description"]
+    }
+  },
+  "errors": []
 }

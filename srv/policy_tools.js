@@ -46,7 +46,8 @@ function registerPolicyTools(server) {
     async ({ query, topK = 3 }) => {
       // MOCK: simple word matching. The real tool uses meaning search (embeddings).
       const words = query.toLowerCase().split(/\W+/).filter(w => w.length > 2);
-      if (words.length === 0) return fail("INVALID_QUERY", "Query is too short");
+      if (words.length === 0) 
+        return fail("INVALID_INPUT", "Query is too short");
 
       const results = SECTIONS 
         .map(s => {

@@ -1,10 +1,27 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "get_holidays",
-  "type": "object",
-  "properties": {
-    "location": { "type": "string", "default": "India" },
-    "year": { "type": "number" }
+  "name": "get_holidays",
+  "version": "1.0.0",
+  "server": "people-policy-mcp",
+  "owner": "Sruthi",
+  "description": "Returns company holidays for a location and optional year.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "location": { "type": "string", "default": "India" },
+      "year":     { "type": "number" }
+    }
   },
-  "additionalProperties": false
+  "outputSchema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "date":     { "type": "string" },
+        "name":     { "type": "string" },
+        "location": { "type": "string" }
+      },
+      "required": ["date", "name", "location"]
+    }
+  },
+  "errors": ["INVALID_INPUT"]
 }
