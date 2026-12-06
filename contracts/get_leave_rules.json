@@ -7,7 +7,7 @@
   "inputSchema": {
     "type": "object",
     "properties": {
-      "leaveType": { "type": "string", "minLength": 1 }
+      "leaveType": { "type": "string", "enum": ["annual", "sick", "maternity"] }
     },
     "required": ["leaveType"]
   },
@@ -22,5 +22,5 @@
     },
     "required": ["leaveType", "allowance", "noticeWorkingDays", "notes", "source"]
   },
-  "errors": ["INVALID_INPUT", "LEAVE_TYPE_NOT_FOUND"]
+  "errors": ["INVALID_INPUT"]
 }
