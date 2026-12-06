@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "server": "people-policy-mcp",
   "owner": "Sruthi",
-  "description": "Returns the onboarding steps for a new joiner.",
+  "description": "Returns the onboarding steps for a new joiner role.",
   "inputSchema": {
     "type": "object",
     "properties": {
-      "role": { "type": "string" }
-    }
+      "role": { "type": "string", "enum": ["developer", "tester", "hr", "manager"] }
+    },
+    "required": ["role"]
   },
   "outputSchema": {
     "type": "array",
@@ -22,5 +23,5 @@
       "required": ["step", "title", "description"]
     }
   },
-  "errors": []
+  "errors": ["NOT_FOUND"]
 }

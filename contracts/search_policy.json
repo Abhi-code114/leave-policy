@@ -3,14 +3,14 @@
   "version": "1.0.0",
   "server": "people-policy-mcp",
   "owner": "Sruthi",
-  "description": "Searches HR policy sections matching a question. Returns the best matches with policy name and section number. An empty list means no policy covers the question.",
+  "description": "Searches HR policy sections matching a question. Returns the best matches with policy name and section number. No match returns NO_RESULT.",
   "inputSchema": {
     "type": "object",
     "properties": {
-      "query": { "type": "string", "minLength": 1 },
-      "topK":  { "type": "number", "default": 3 }
+      "question": { "type": "string", "minLength": 10, "maxLength": 1000 },
+      "topK":     { "type": "integer", "minimum": 1, "maximum": 5, "default": 3 }
     },
-    "required": ["query"]
+    "required": ["question"]
   },
   "outputSchema": {
     "type": "array",
@@ -26,5 +26,5 @@
       "required": ["policy", "sectionNo", "heading", "text", "score"]
     }
   },
-  "errors": ["INVALID_INPUT"]
+  "errors": ["INVALID_INPUT", "NO_RESULT"]
 }
