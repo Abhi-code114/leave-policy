@@ -1,0 +1,27 @@
+{
+  "name": "get_onboarding_checklist",
+  "version": "1.0.0",
+  "server": "people-policy-mcp",
+  "owner": "Sruthi",
+  "description": "Returns the onboarding steps for a new joiner role.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "role": { "type": "string", "enum": ["developer", "tester", "hr", "manager"] }
+    },
+    "required": ["role"]
+  },
+  "outputSchema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "step":        { "type": "number" },
+        "title":       { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["step", "title", "description"]
+    }
+  },
+  "errors": ["NOT_FOUND"]
+}

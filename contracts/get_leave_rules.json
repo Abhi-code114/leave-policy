@@ -1,0 +1,26 @@
+{
+  "name": "get_leave_rules",
+  "version": "1.0.0",
+  "server": "people-policy-mcp",
+  "owner": "Sruthi",
+  "description": "Returns the allowance and notice rules for a leave type, with the policy section it comes from.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "leaveType": { "type": "string", "enum": ["annual", "sick", "maternity"] }
+    },
+    "required": ["leaveType"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "leaveType":         { "type": "string" },
+      "allowance":         { "type": "string" },
+      "noticeWorkingDays": { "type": ["number", "null"] },
+      "notes":             { "type": "string" },
+      "source":            { "type": "string" }
+    },
+    "required": ["leaveType", "allowance", "noticeWorkingDays", "notes", "source"]
+  },
+  "errors": ["INVALID_INPUT"]
+}

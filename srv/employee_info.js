@@ -800,7 +800,7 @@ async function createServer() {
                     }]
                 };
             }
-        }
+        }   
     );
     registerPolicyTools(server);
 

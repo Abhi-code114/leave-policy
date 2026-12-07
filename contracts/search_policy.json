@@ -1,0 +1,30 @@
+{
+  "name": "search_policy",
+  "version": "1.0.0",
+  "server": "people-policy-mcp",
+  "owner": "Sruthi",
+  "description": "Searches HR policy sections matching a question. Returns the best matches with policy name and section number. No match returns NO_RESULT.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "question": { "type": "string", "minLength": 10, "maxLength": 1000 },
+      "topK":     { "type": "integer", "minimum": 1, "maximum": 5, "default": 3 }
+    },
+    "required": ["question"]
+  },
+  "outputSchema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "policy":    { "type": "string" },
+        "sectionNo": { "type": "string" },
+        "heading":   { "type": "string" },
+        "text":      { "type": "string" },
+        "score":     { "type": "number" }
+      },
+      "required": ["policy", "sectionNo", "heading", "text", "score"]
+    }
+  },
+  "errors": ["INVALID_INPUT", "NO_RESULT"]
+}
