@@ -1,0 +1,25 @@
+
+{
+  "name": "get_team_lead",
+  "description": "Get Team Lead details from the CAP application using Team Lead ID.",
+  "input": {
+    "teamLeadId": {
+      "type": "string",
+      "required": true,
+      "description": "Unique Team Lead ID"
+    }
+  },
+  "source": {
+    "application": "CAP",
+    "entity": "TeamLeads",
+    "endpoint": "/admin/TeamLeads"
+  },
+  "output": {
+    "type": "object",
+    "description": "Team Lead details returned by the CAP TeamLeads entity."
+  },
+  "errors": [
+    "Team Lead not found.",
+    "CAP API error"
+  ]
+}

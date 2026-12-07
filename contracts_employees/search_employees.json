@@ -1,0 +1,25 @@
+
+{
+  "name": "search_employees",
+  "description": "Search employees from the CAP application using employee name.",
+  "input": {
+    "searchText": {
+      "type": "string",
+      "required": true,
+      "description": "Employee name to search"
+    }
+  },
+  "source": {
+    "application": "CAP",
+    "entity": "Employees",
+    "endpoint": "/admin/Employees"
+  },
+  "output": {
+    "type": "array",
+    "description": "List of matching employee records."
+  },
+  "errors": [
+    "Employee not found.",
+    "CAP API error"
+  ]
+}

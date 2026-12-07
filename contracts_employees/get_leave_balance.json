@@ -1,0 +1,30 @@
+
+{
+  "name": "get_leave_balance",
+  "description": "Get an employee's leave balance from the CAP LeaveBalances entity using Employee ID and optional Leave Type.",
+  "input": {
+    "employeeId": {
+      "type": "string",
+      "required": true,
+      "description": "Employee ID whose leave balance is required."
+    },
+    "leaveType": {
+      "type": "string",
+      "required": false,
+      "description": "Optional leave type such as Casual Leave or Sick Leave."
+    }
+  },
+  "source": {
+    "application": "CAP",
+    "entity": "LeaveBalances",
+    "access": "CAP database"
+  },
+  "output": {
+    "type": "array",
+    "description": "Leave balance records matching the employee ID and optional leave type."
+  },
+  "errors": [
+    "No leave balance records found.",
+    "Database query error"
+  ]
+}

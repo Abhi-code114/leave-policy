@@ -1,0 +1,19 @@
+
+{
+  "name": "getChat",
+  "description": "Get a chat greeting or basic message using the sender name.",
+  "input": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "Sender name"
+    }
+  },
+  "output": {
+    "type": "string",
+    "example": "Hi Abhilash from mcp"
+  },
+  "errors": [
+    "Provide name."
+  ]
+}

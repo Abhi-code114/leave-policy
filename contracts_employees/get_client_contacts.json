@@ -1,0 +1,25 @@
+
+{
+  "name": "get_client_contacts",
+  "description": "Get client details and available contact information from the CAP application using Client ID.",
+  "input": {
+    "clientId": {
+      "type": "string",
+      "required": true,
+      "description": "Unique Client ID"
+    }
+  },
+  "source": {
+    "application": "CAP",
+    "entity": "Clients",
+    "endpoint": "/admin/Clients"
+  },
+  "output": {
+    "type": "array",
+    "description": "Client records and contact information returned by the CAP Clients entity."
+  },
+  "errors": [
+    "No client contacts found.",
+    "CAP API error"
+  ]
+}
