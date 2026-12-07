@@ -1,53 +1,510 @@
+// const { McpServer } = require("@modelcontextprotocol/sdk/server/mcp.js");
+// const { StreamableHTTPServerTransport } = require("@modelcontextprotocol/sdk/server/streamableHttp.js");
+// const { z } = require("zod");
+// const app = cds.app;
+
+// async function createServer() {
+//     const db = await cds.connect.to("db");
+//     const server = new McpServer({
+//         name: "btp-destination-mcp",
+//         version: "1.0.0"
+//     });
+
+//     // server.registerTool(
+//     //     "getChat",
+//     //     "Get Chat summary, date time, etc info from the sender based on name",
+//     //     { name: z.string().describe("Sender name") },
+//     //     async ({ name }) => {
+
+//     //         if (!name) {
+//     //             return {
+//     //                 content: [{
+//     //                     type: "text",
+//     //                     text: "Provide name."
+//     //                 }]
+//     //             };
+//     //         }
+
+//     //         return {
+//     //             content: [{
+//     //                 type: "text",
+//     //                 text: `Hi ${name} from mcp`
+//     //             }]
+//     //         };
+//     //     }
+//     // );
+// server.registerTool(
+//     "getChat",
+//     {
+//         description: "Get Chat summary, date time, etc info from the sender based on name",
+//         inputSchema: {
+//             name: z.string().describe("Sender name")
+//         }
+//     },
+//     async ({ name }) => {
+//         return {
+//             content: [{
+//                 type: "text",
+//                 text: `Hi ${name} from mcp`
+//             }]
+//         };
+//     }
+// );
+//     server.registerTool(
+//         "get_employee",
+//         "Get employee details from the CAP application based on employee ID",
+
+//         {
+//             employeeId: z.string().describe("Employee ID")
+//         },
+
+//         async ({ employeeId }) => {
+//             try {
+//                 const employee = await db.run(
+//                     SELECT.one
+//                         .from("Employees")
+//                         .where({ employeeId })
+//                 );
+
+//                 if (!employee) {
+//                     return {
+//                         content: [{
+//                             type: "text",
+//                             text: "Employee not found."
+//                         }]
+//                     };
+//                 }
+
+//                 return {
+//                     content: [{
+//                         type: "text",
+//                         text: JSON.stringify(employee, null, 2)
+//                     }]
+//                 };
+
+//             } catch (error) {
+//                 return {
+//                     isError: true,
+//                     content: [{
+//                         type: "text",
+//                         text: error.message
+//                     }]
+//                 };
+//             }
+//         }
+//     );
+//     server.registerTool(
+//     "get_employee123",
+//     "Get employee details from the CAP application based on employee ID",
+//     {
+//         employeeId: z.string().describe("Employee ID")
+//     },
+//     async ({ employeeId }) => {
+//         try {
+//             const response = await fetch(
+//                 `http://localhost:4004/admin/Employees?$filter=employeeId eq '${employeeId}'`
+//             );
+
+//             if (!response.ok) {
+//                 throw new Error(`CAP API error: ${response.status}`);
+//             }
+
+//             const result = await response.json();
+
+//             const employee = result.value?.[0];
+
+//             if (!employee) {
+//                 return {
+//                     content: [{
+//                         type: "text",
+//                         text: "Employee not found."
+//                     }]
+//                 };
+//             }
+
+//             return {
+//                 content: [{
+//                     type: "text",
+//                     text: JSON.stringify(employee, null, 2)
+//                 }]
+//             };
+
+//         } catch (error) {
+//             return {
+//                 isError: true,
+//                 content: [{
+//                     type: "text",
+//                     text: error.message
+//                 }]
+//             };
+//         }
+//     }
+// );
+//     server.registerTool(
+//         "search_employees",
+//         "Search employees from the CAP application based on employee name",
+
+//         {
+//             searchText: z.string().describe("Employee name to search")
+//         },
+
+//         async ({ searchText }) => {
+//             try {
+//                 const db = await cds.connect.to("db");
+
+//                 const employees = await db.run(
+//                     SELECT.from("Employees").where({
+//                         name: { like: `%${searchText}%` }
+//                     })
+//                 );
+
+//                 return {
+//                     content: [{
+//                         type: "text",
+//                         text: JSON.stringify(employees, null, 2)
+//                     }]
+//                 };
+
+//             } catch (error) {
+//                 return {
+//                     isError: true,
+//                     content: [{
+//                         type: "text",
+//                         text: error.message
+//                     }]
+//                 };
+//             }
+//         }
+//     );
+
+//     server.registerTool(
+//         "get_team_lead",
+//         "Get the team lead details based on employee ID",
+
+//         {
+//             employeeId: z.string().describe("Employee ID")
+//         },
+
+//         async ({ employeeId }) => {
+//             try {
+//                 const db = await cds.connect.to("db");
+
+//                 const employee = await db.run(
+//                     SELECT.one
+//                         .from("Employees")
+//                         .where({ employeeId })
+//                 );
+
+//                 if (!employee) {
+//                     return {
+//                         content: [{
+//                             type: "text",
+//                             text: "Employee not found."
+//                         }]
+//                     };
+//                 }
+
+//                 if (!employee.teamLeadId) {
+//                     return {
+//                         content: [{
+//                             type: "text",
+//                             text: "Team lead is not assigned."
+//                         }]
+//                     };
+//                 }
+
+//                 const teamLead = await db.run(
+//                     SELECT.one
+//                         .from("Employees")
+//                         .where({
+//                             employeeId: employee.teamLeadId
+//                         })
+//                 );
+
+//                 if (!teamLead) {
+//                     return {
+//                         content: [{
+//                             type: "text",
+//                             text: "Team lead details not found."
+//                         }]
+//                     };
+//                 }
+
+//                 return {
+//                     content: [{
+//                         type: "text",
+//                         text: JSON.stringify(teamLead, null, 2)
+//                     }]
+//                 };
+
+//             } catch (error) {
+//                 return {
+//                     isError: true,
+//                     content: [{
+//                         type: "text",
+//                         text: error.message
+//                     }]
+//                 };
+//             }
+//         }
+//     );
+
+//     server.registerTool(
+//         "get_client_contacts",
+//         "Get client contact details from the CAP application based on client ID",
+
+//         {
+//             clientId: z.string().describe("Client ID")
+//         },
+
+//         async ({ clientId }) => {
+//             try {
+//                 const db = await cds.connect.to("db");
+
+//                 const contacts = await db.run(
+//                     SELECT.from("ClientContacts")
+//                         .where({ clientId })
+//                 );
+
+//                 return {
+//                     content: [{
+//                         type: "text",
+//                         text: JSON.stringify(contacts, null, 2)
+//                     }]
+//                 };
+
+//             } catch (error) {
+//                 return {
+//                     isError: true,
+//                     content: [{
+//                         type: "text",
+//                         text: error.message
+//                     }]
+//                 };
+//             }
+//         }
+//     );
+
+//     server.registerTool(
+//         "get_leave_balance",
+//         "Get employee leave balance based on employee ID and optional leave type",
+
+//         {
+//             employeeId: z.string().describe("Employee ID"),
+//             leaveType: z.string().optional().describe("Leave type such as Casual Leave or Sick Leave")
+//         },
+
+//         async ({ employeeId, leaveType }) => {
+//             try {
+//                 const db = await cds.connect.to("db");
+
+//                 const where = {
+//                     employeeId,
+//                     ...(leaveType ? { leaveType } : {})
+//                 };
+
+//                 const leaveBalance = await db.run(
+//                     SELECT.from("LeaveBalances")
+//                         .where(where)
+//                 );
+
+//                 return {
+//                     content: [{
+//                         type: "text",
+//                         text: JSON.stringify(leaveBalance, null, 2)
+//                     }]
+//                 };
+
+//             } catch (error) {
+//                 return {
+//                     isError: true,
+//                     content: [{
+//                         type: "text",
+//                         text: error.message
+//                     }]
+//                 };
+//             }
+//         }
+//     );
+
+//     return server;
+// }
+
+// app.get("/health", (req, res) => {
+//     res.json({
+//         status: "healthy",
+//         service: "BTP MCP HTTP Server",
+//         timestamp: new Date().toISOString()
+//     });
+// });
+
+// app.get("/", (req, res) => {
+//     res.json({
+//         service: "BTP MCP HTTP Server",
+//         status: "running",
+//         endpoints: {
+//             health: "/health (GET)",
+//             mcp: "/mcp (POST)"
+//         },
+//         message: "POST MCP JSON-RPC requests to /mcp endpoint"
+//     });
+// });
+
+// app.post("/mcp", async (req, res) => {
+//     const server = createServer();
+//     const transport = new StreamableHTTPServerTransport({
+//         sessionIdGenerator: undefined
+//     });
+
+//     try {
+//         await server.connect(transport);
+//         await transport.handleRequest(req, res, req.body);
+
+//         res.on("close", () => {
+//             transport.close().catch((closeError) => {
+//                 console.error("Error closing transport:", closeError);
+//             });
+//             server.close().catch((closeError) => {
+//                 console.error("Error closing server:", closeError);
+//             });
+//         });
+//     } catch (error) {
+//         console.error("Error handling MCP request:", error);
+
+//         if (!res.headersSent) {
+//             res.status(500).json({
+//                 jsonrpc: "2.0",
+//                 error: {
+//                     code: -32603,
+//                     message: error.message || "Internal error"
+//                 },
+//                 id: null
+//             });
+//         }
+//     }
+// });
+
+// app.get("/mcp", (req, res) => {
+//     res.status(405).json({
+//         jsonrpc: "2.0",
+//         error: {
+//             code: -32000,
+//             message: "Method not allowed."
+//         },
+//         id: null
+//     });
+// });
+
+// app.delete("/mcp", (req, res) => {
+//     res.status(405).json({
+//         jsonrpc: "2.0",
+//         error: {
+//             code: -32000,
+//             message: "Method not allowed."
+//         },
+//         id: null
+//     });
+// });
+
+
+
+
+const cds = require("@sap/cds");
 const { McpServer } = require("@modelcontextprotocol/sdk/server/mcp.js");
-const { StreamableHTTPServerTransport } = require("@modelcontextprotocol/sdk/server/streamableHttp.js");
+const {
+    StreamableHTTPServerTransport
+} = require("@modelcontextprotocol/sdk/server/streamableHttp.js");
 const { z } = require("zod");
+const { registerPolicyTools } = require("./policy_tools");
+
 const app = cds.app;
-function createServer() {
-    //const db = await cds.connect.to("db");
+const { SELECT } = cds.ql;
+
+
+// ==========================================
+// CREATE MCP SERVER
+// ==========================================
+
+async function createServer() {
+
     const server = new McpServer({
         name: "btp-destination-mcp",
         version: "1.0.0"
     });
 
-    server.tool(
+    // Connect to CAP database
+    const db = await cds.connect.to("db");
+
+
+    // ==========================================
+    // 1. GET CHAT
+    // ==========================================
+
+    server.registerTool(
         "getChat",
-        "Get Chat summary, date time, etc info from the sender based on name",
-        { name: z.string().describe("Sender name") },
+        {
+            description: "Get Chat summary, date time, etc info from the sender based on name",
+            inputSchema: {
+                name: z.string().describe("Sender name")
+            }
+        },
         async ({ name }) => {
 
-            if (!name) {
+            try {
+                if (!name) {
+                    return {
+                        content: [{
+                            type: "text",
+                            text: "Provide name."
+                        }]
+                    };
+                }
+
                 return {
                     content: [{
                         type: "text",
-                        text: "Provide name."
+                        text: `Hi ${name} from mcp`
+                    }]
+                };
+
+            } catch (error) {
+                return {
+                    isError: true,
+                    content: [{
+                        type: "text",
+                        text: error.message
                     }]
                 };
             }
-           
-            return {
-                content: [{
-                    type: "text",
-                    text: `Hi ${name} from mcp`
-                }]
-            };
         }
     );
 
-    server.tool(
+
+    // ==========================================
+    // 2. GET EMPLOYEE
+    // ==========================================
+
+    server.registerTool(
         "get_employee",
-        "Get employee details from the CAP application based on employee ID",
-
         {
-            employeeId: z.string().describe("Employee ID")
+            description: "Get employee details from the CAP application based on employee ID",
+            inputSchema: {
+                employeeId: z.string().describe("Employee ID")
+            }
         },
-
         async ({ employeeId }) => {
             try {
-                const employee = await db.run(
-                    SELECT.one
-                        .from("Employees")
-                        .where({ employeeId })
+                const response = await fetch(
+                    `http://localhost:4004/admin/Employees?$filter=employeeId eq '${employeeId}'`
                 );
+
+                if (!response.ok) {
+                    throw new Error(`CAP API error: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                const employee = result.value?.[0];
 
                 if (!employee) {
                     return {
@@ -74,30 +531,82 @@ function createServer() {
                     }]
                 };
             }
+
+            // try {
+            //     const employee = await db.run(
+            //         SELECT.one
+            //             .from("Employees")
+            //             .where({ employeeId })
+            //     );
+
+            //     if (!employee) {
+            //         return {
+            //             content: [{
+            //                 type: "text",
+            //                 text: "Employee not found."
+            //             }]
+            //         };
+            //     }
+
+            //     return {
+            //         content: [{
+            //             type: "text",
+            //             text: JSON.stringify(employee, null, 2)
+            //         }]
+            //     };
+
+            // } catch (error) {
+            //     return {
+            //         isError: true,
+            //         content: [{
+            //             type: "text",
+            //             text: error.message
+            //         }]
+            //     };
+            // }
         }
     );
-    server.tool(
+
+
+    // ==========================================
+    // 3. SEARCH EMPLOYEES
+    // ==========================================
+
+
+    server.registerTool(
         "search_employees",
-        "Search employees from the CAP application based on employee name",
-
         {
-            searchText: z.string().describe("Employee name to search")
+            description: "Search employees from the CAP application based on employee name",
+            inputSchema: {
+                searchText: z.string().describe("Employee name to search")
+            }
         },
-
         async ({ searchText }) => {
-            try {
-                const db = await cds.connect.to("db");
 
-                const employees = await db.run(
-                    SELECT.from("Employees").where({
-                        name: { like: `%${searchText}%` }
-                    })
+            try {
+                const response = await fetch(
+                    `http://localhost:4004/admin/Employees?$filter=employeeName eq '${searchText}'`
                 );
+
+                const employees = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(`CAP API error: ${response.status}`);
+                }
+
+                if (!employees.value || employees.value.length === 0) {
+                    return {
+                        content: [{
+                            type: "text",
+                            text: "Employee not found."
+                        }]
+                    };
+                }
 
                 return {
                     content: [{
                         type: "text",
-                        text: JSON.stringify(employees, null, 2)
+                        text: JSON.stringify(employees.value, null, 2)
                     }]
                 };
 
@@ -113,55 +622,44 @@ function createServer() {
         }
     );
 
-    server.tool(
+
+
+
+
+    //Get Teamleads
+
+
+    server.registerTool(
         "get_team_lead",
-        "Get the team lead details based on employee ID",
-
         {
-            employeeId: z.string().describe("Employee ID")
+            description: "Get Team Lead details using Team Lead ID",
+            inputSchema: {
+                teamLeadId: z.string().describe("Team Lead ID")
+            }
         },
-
-        async ({ employeeId }) => {
+        async ({ teamLeadId }) => {
             try {
-                const db = await cds.connect.to("db");
-
-                const employee = await db.run(
-                    SELECT.one
-                        .from("Employees")
-                        .where({ employeeId })
+                const response = await fetch(
+                    `http://localhost:4004/admin/TeamLeads?$filter=teamLeadId eq '${teamLeadId}'`
                 );
 
-                if (!employee) {
-                    return {
-                        content: [{
-                            type: "text",
-                            text: "Employee not found."
-                        }]
-                    };
+                const responseText = await response.text();
+
+                if (!response.ok) {
+                    throw new Error(
+                        `CAP Error ${response.status}: ${responseText}`
+                    );
                 }
 
-                if (!employee.teamLeadId) {
-                    return {
-                        content: [{
-                            type: "text",
-                            text: "Team lead is not assigned."
-                        }]
-                    };
-                }
+                const result = JSON.parse(responseText);
 
-                const teamLead = await db.run(
-                    SELECT.one
-                        .from("Employees")
-                        .where({
-                            employeeId: employee.teamLeadId
-                        })
-                );
+                const teamLead = result.value?.[0];
 
                 if (!teamLead) {
                     return {
                         content: [{
                             type: "text",
-                            text: "Team lead details not found."
+                            text: `No Team Lead found for ID: ${teamLeadId}\nCAP Response: ${responseText}`
                         }]
                     };
                 }
@@ -184,23 +682,47 @@ function createServer() {
             }
         }
     );
-    
-    server.tool(
+
+
+
+    // ==========================================
+    // 5. GET CLIENT CONTACTS
+    // ==========================================
+
+    // 
+
+    server.registerTool(
         "get_client_contacts",
-        "Get client contact details from the CAP application based on client ID",
-
         {
-            clientId: z.string().describe("Client ID")
+            description: "Get client contact details from the CAP application based on client ID",
+            inputSchema: {
+                clientId: z.string().describe("Client ID")
+            }
         },
-
         async ({ clientId }) => {
-            try {
-                const db = await cds.connect.to("db");
 
-                const contacts = await db.run(
-                    SELECT.from("ClientContacts")
-                        .where({ clientId })
+            try {
+
+                const response = await fetch(
+                    `http://localhost:4004/admin/Clients?$filter=clientId eq '${clientId}'`
                 );
+
+                if (!response.ok) {
+                    throw new Error(`CAP API error: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                const contacts = result.value || [];
+
+                if (contacts.length === 0) {
+                    return {
+                        content: [{
+                            type: "text",
+                            text: "No client contacts found."
+                        }]
+                    };
+                }
 
                 return {
                     content: [{
@@ -210,6 +732,7 @@ function createServer() {
                 };
 
             } catch (error) {
+
                 return {
                     isError: true,
                     content: [{
@@ -221,18 +744,26 @@ function createServer() {
         }
     );
 
-    server.tool(
+
+
+    // ==========================================
+    // 6. GET LEAVE BALANCE
+    // ==========================================
+
+    server.registerTool(
         "get_leave_balance",
-        "Get employee leave balance based on employee ID and optional leave type",
-
         {
-            employeeId: z.string().describe("Employee ID"),
-            leaveType: z.string().optional().describe("Leave type such as Casual Leave or Sick Leave")
+            description: "Get employee leave balance based on employee ID and optional leave type",
+            inputSchema: {
+                employeeId: z.string().describe("Employee ID"),
+                leaveType: z.string().optional().describe(
+                    "Leave type such as Casual Leave or Sick Leave"
+                )
+            }
         },
-
         async ({ employeeId, leaveType }) => {
+
             try {
-                const db = await cds.connect.to("db");
 
                 const where = {
                     employeeId,
@@ -243,6 +774,15 @@ function createServer() {
                     SELECT.from("LeaveBalances")
                         .where(where)
                 );
+
+                if (!leaveBalance || leaveBalance.length === 0) {
+                    return {
+                        content: [{
+                            type: "text",
+                            text: "No leave balance records found."
+                        }]
+                    };
+                }
 
                 return {
                     content: [{
@@ -262,19 +802,33 @@ function createServer() {
             }
         }
     );
+    registerPolicyTools(server);
 
     return server;
 }
 
+
+// ==========================================
+// HEALTH CHECK
+// ==========================================
+
 app.get("/health", (req, res) => {
+
     res.json({
         status: "healthy",
         service: "BTP MCP HTTP Server",
         timestamp: new Date().toISOString()
     });
+
 });
 
+
+// ==========================================
+// ROOT ENDPOINT
+// ==========================================
+
 app.get("/", (req, res) => {
+
     res.json({
         service: "BTP MCP HTTP Server",
         status: "running",
@@ -284,27 +838,45 @@ app.get("/", (req, res) => {
         },
         message: "POST MCP JSON-RPC requests to /mcp endpoint"
     });
+
 });
 
+
+// ==========================================
+// MCP ENDPOINT
+// ==========================================
+
 app.post("/mcp", async (req, res) => {
-    const server = createServer();
-    const transport = new StreamableHTTPServerTransport({
-        sessionIdGenerator: undefined
-    });
+
+    let server;
+    let transport;
 
     try {
+
+        server = await createServer();
+
+        transport = new StreamableHTTPServerTransport({
+            sessionIdGenerator: undefined
+        });
+
         await server.connect(transport);
+
         await transport.handleRequest(req, res, req.body);
 
         res.on("close", () => {
-            transport.close().catch((closeError) => {
-                console.error("Error closing transport:", closeError);
+
+            transport.close().catch((error) => {
+                console.error("Error closing transport:", error);
             });
-            server.close().catch((closeError) => {
-                console.error("Error closing server:", closeError);
+
+            server.close().catch((error) => {
+                console.error("Error closing server:", error);
             });
+
         });
+
     } catch (error) {
+
         console.error("Error handling MCP request:", error);
 
         if (!res.headersSent) {
@@ -312,15 +884,30 @@ app.post("/mcp", async (req, res) => {
                 jsonrpc: "2.0",
                 error: {
                     code: -32603,
-                    message: error.message || "Internal error"
+                    message: error.message || "Internal server error"
                 },
                 id: null
             });
         }
+
+        if (transport) {
+            await transport.close().catch(console.error);
+        }
+
+        if (server) {
+            await server.close().catch(console.error);
+        }
     }
+
 });
+
+
+// ==========================================
+// HANDLE GET REQUEST
+// ==========================================
 
 app.get("/mcp", (req, res) => {
+
     res.status(405).json({
         jsonrpc: "2.0",
         error: {
@@ -329,9 +916,16 @@ app.get("/mcp", (req, res) => {
         },
         id: null
     });
+
 });
 
+
+// ==========================================
+// HANDLE DELETE REQUEST
+// ==========================================
+
 app.delete("/mcp", (req, res) => {
+
     res.status(405).json({
         jsonrpc: "2.0",
         error: {
@@ -340,4 +934,5 @@ app.delete("/mcp", (req, res) => {
         },
         id: null
     });
+
 });
