@@ -12,7 +12,8 @@
     "@cap-js/sqlite": "^3"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "dev": "cds watch --port 4005"
   },
   "cds": {
     "require": {
@@ -21,10 +22,6 @@
       },
       "production": {
         "kind": "hana"
-      },
-      "SuccessFactors": {
-        "kind": "odata-v2",
-        "model": "srv/external/SuccessFactors"
       }
     }
   },
