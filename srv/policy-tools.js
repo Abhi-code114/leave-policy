@@ -1,0 +1,144 @@
+import { z } from "zod";
+
+const CAP = process.env.CAP_URL;
+
+const ok = (data) => ({
+  content: [{ type: "text", text: JSON.stringify(data, null, 2) }]
+});
+
+const fail = (code, message) => ({
+  isError: true,
+  content: [{ type: "text", text: JSON.stringify({ code, message }) }]
+});
+
+async function capGet(path) {
+  const res = await fetch(`${CAP}/${path}`);
+  if (!res.ok) throw new Error(`CAP service returned HTTP ${res.status}`);
+  return (await res.json()).value || [];
+}
+
+// RAG search: runs inside the CAP app, over its own entities
+async function capSearch(question, topK, scope) {
+  const q = encodeURIComponent(question.replace(/'/g, "''"));
+  const res = await fetch(`${CAP}/search(question='${q}',topK=${topK},scope='${scope}')`);
+  if (!res.ok) throw new Error(`CAP search returned HTTP ${res.status}`);
+  return (await res.json()).value || [];
+}
+
+export function registerPolicyTools(server) {
+  // 1. SEARCH POLICY (RAG)
+  server.registerTool(
+    "search_policy",
+    {
+      description: "Search HR policy sections that match a question. Returns the best matching sections with policy name and section number.",
+      inputSchema: {
+        question: z.string().describe("The employee's question, 10 to 1000 characters"),
+        topK: z.number().optional().describe("How many results to return, 1 to 5, default 3")
+      }
+    },
+    async ({ question, topK = 3 }) => {
+      if (question.length < 10 || question.length > 1000) {
+        return fail("INVALID_INPUT", "question must be 10 to 1000 characters");
+      }
+      if (!Number.isInteger(topK) || topK < 1 || topK > 5) {
+        return fail("INVALID_INPUT", "topK must be a whole number from 1 to 5");
+      }
+      try {
+        const results = (await capSearch(question, topK, "PolicySections"))
+          .map(({ origin, ...hit }) => hit);
+        if (results.length === 0) return fail("NO_RESULT", "No policy passage found");
+        return ok(results);
+      } catch (err) {
+        console.error("[search_policy]", err);
+        return fail("CAP_UNAVAILABLE", err.message);
+      }
+    }
+  );
+
+  // 2. GET LEAVE RULES (from the policy sections, through RAG)
+  server.registerTool(
+    "get_leave_rules",
+    {
+      description: "Get the rules for a leave type: allowance and notice period",
+      inputSchema: {
+        leaveType: z.string().describe("annual, sick or maternity")
+      }
+    },
+    async ({ leaveType }) => {
+      try {
+        const type = leaveType.trim().toLowerCase();
+        const hits = await capSearch(`${type} leave allowance and notice period`, 5, "PolicySections");
+        const rows = hits.filter(h => h.heading.toLowerCase().includes(type));
+        if (rows.length === 0) {
+          return fail("INVALID_INPUT", `Unknown leave type: ${leaveType}`);
+        }
+        return ok(rows.map(r => ({
+          leaveType,
+          rule: r.text,
+          source: `${r.policy}, ${r.sectionNo}`,
+          score: r.score
+        })));
+      } catch (err) {
+        console.error("[get_leave_rules]", err);
+        return fail("CAP_UNAVAILABLE", err.message);
+      }
+    }
+  );
+
+  // 3. GET HOLIDAYS (exact date lookup in CAP)
+  server.registerTool(
+    "get_holidays",
+    {
+      description: "Get company holidays between two dates for a location (range up to 366 days)",
+      inputSchema: {
+        from: z.string().describe("Start date, YYYY-MM-DD"),
+        to: z.string().describe("End date, YYYY-MM-DD"),
+        location: z.string().default("India").describe("Office location")
+      }
+    },
+    async ({ from, to, location }) => {
+      const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(d).toISOString().startsWith(d);
+      if (!isDate(from) || !isDate(to)) {
+        return fail("INVALID_INPUT", "from and to must be valid dates like 2026-12-25");
+      }
+      const days = (new Date(to) - new Date(from)) / 86400000;
+      if (days < 0) return fail("INVALID_RANGE", "from must not be after to");
+      if (days > 366) return fail("INVALID_RANGE", "Range must be 366 days or less");
+
+      try {
+        const loc = location.replace(/'/g, "''");
+        const filter = encodeURIComponent(`date ge ${from} and date le ${to} and location eq '${loc}'`);
+        const rows = await capGet(`Holidays?$filter=${filter}&$orderby=date`);
+        return ok(rows);
+      } catch (err) {
+        console.error("[get_holidays]", err);
+        return fail("CAP_UNAVAILABLE", err.message);
+      }
+    }
+  );
+
+  // 4. GET ONBOARDING CHECKLIST (exact lookup by role)
+  server.registerTool(
+    "get_onboarding_checklist",
+    {
+      description: "Get the onboarding steps for a new joiner role",
+      inputSchema: {
+        role: z.string().describe("Job role, like developer, tester, hr or manager")
+      }
+    },
+    async ({ role }) => {
+      try {
+        const r = role.trim().toLowerCase().replace(/'/g, "''");
+        const filter = encodeURIComponent(`role_ID eq '${r}'`);
+        const rows = await capGet(`OnboardingSteps?$filter=${filter}&$orderby=step`);
+        if (rows.length === 0) {
+          return fail("NOT_FOUND", `Unknown role: ${role}`);
+        }
+        return ok(rows.map(({ step, title, description }) => ({ step, title, description })));
+      } catch (err) {
+        console.error("[get_onboarding_checklist]", err);
+        return fail("CAP_UNAVAILABLE", err.message);
+      }
+    }
+  );
+}
