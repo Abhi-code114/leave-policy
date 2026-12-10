@@ -415,9 +415,10 @@ const {
     StreamableHTTPServerTransport
 } = require("@modelcontextprotocol/sdk/server/streamableHttp.js");
 const { z } = require("zod");
-const { registerPolicyTools } = require("./policy_tools");
+const { registerPolicyTools } = require("./policy-tools");
 
 const app = cds.app;
+
 const { SELECT } = cds.ql;
 
 
@@ -802,7 +803,7 @@ async function createServer() {
             }
         }   
     );
-    registerPolicyTools(server);
+    await registerPolicyTools(server);
 
     return server;
 }
