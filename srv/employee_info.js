@@ -102,7 +102,7 @@
 //     async ({ employeeId }) => {
 //         try {
 //             const response = await fetch(
-//                 `http://localhost:4004/admin/Employees?$filter=employeeId eq '${employeeId}'`
+//                 `http://192.168.0.12:1005/admin/Employees?$filter=employeeId eq '${employeeId}'`
 //             );
 
 //             if (!response.ok) {
@@ -496,7 +496,7 @@ async function createServer() {
         async ({ employeeId }) => {
             try {
                 const response = await fetch(
-                    `http://localhost:4004/admin/Employees?$filter=employeeId eq '${employeeId}'`
+                    `http://192.168.0.12:1005/admin/Employees?$filter=employeeId eq '${employeeId}'`
                 );
 
                 if (!response.ok) {
@@ -586,7 +586,7 @@ async function createServer() {
 
             try {
                 const response = await fetch(
-                    `http://localhost:4004/admin/Employees?$filter=employeeName eq '${searchText}'`
+                    `http://192.168.0.12:1005/admin/Employees?$filter=employeeName eq '${searchText}'`
                 );
 
                 const employees = await response.json();
@@ -641,7 +641,7 @@ async function createServer() {
         async ({ teamLeadId }) => {
             try {
                 const response = await fetch(
-                    `http://localhost:4004/admin/TeamLeads?$filter=teamLeadId eq '${teamLeadId}'`
+                    `http://192.168.0.12:1005/admin/TeamLeads?$filter=teamLeadId eq '${teamLeadId}'`
                 );
 
                 const responseText = await response.text();
@@ -705,7 +705,7 @@ async function createServer() {
             try {
 
                 const response = await fetch(
-                    `http://localhost:4004/admin/Clients?$filter=clientId eq '${clientId}'`
+                    `http://192.168.0.12:1005/admin/Clients?$filter=clientId eq '${clientId}'`
                 );
 
                 if (!response.ok) {
@@ -778,8 +778,8 @@ async function createServer() {
                 }
                 const username = 'EMP001';
                 const password = '123';
-                let url = `http://localhost:4004/admin/leaveRequest?$filter=${encodeURIComponent(filter)}`
-                //let url = `http://localhost:4004/admin/leaveRequest?$filter=EmployeeId eq '${employeeId}' and LeaveType eq '${leaveType}'`;
+                let url = `http://192.168.0.12:1005/admin/leaveRequest?$filter=${encodeURIComponent(filter)}`
+                //let url = `http://192.168.0.12:1005/admin/leaveRequest?$filter=EmployeeId eq '${employeeId}' and LeaveType eq '${leaveType}'`;
                 console.log(url)
                 const credentials = Buffer.from(`${username}:${password}`).toString('base64');
 
