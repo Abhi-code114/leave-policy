@@ -1,10 +1,11 @@
 import { z } from "zod";
 
-const CAP = process.env.CAP_URL || "http://localhost:4004/odata/v4/helpdesk";
+const CAP = process.env.CAP_URL || "http://192.168.0.8:2005/odata/v4/helpdesk";
 
 const ok = (data) => ({
   content: [{ type: "text", text: JSON.stringify(data, null, 2) }]
 });
+
 
 const fail = (code, message) => ({
   isError: true,
