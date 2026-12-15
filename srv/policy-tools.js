@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const CAP = process.env.CAP_URL || "http://192.168.0.8:2005/odata/v4/helpdesk";
+const CAP = process.env.CAP_URL || "http://192.168.0.5:2005/odata/v4/helpdesk";
 
 const ok = (data) => ({
   content: [{ type: "text", text: JSON.stringify(data, null, 2) }]
@@ -31,7 +31,7 @@ export function registerPolicyTools(server) {
   server.registerTool(
     "search_policy",
     {
-      description: "Search HR policy sections that match a question. Returns the best matching sections with policy name and section number.",
+      description: "Search HR policy documents for general company rules and explanations (work from home, dress code, notice period, conduct, benefits). Do NOT use for leave allowance rules, holiday dates, onboarding steps or personal leave balance.",
       inputSchema: {
         question: z.string().describe("The employee's question, 10 to 1000 characters"),
         topK: z.number().optional().describe("How many results to return, 1 to 5, default 3")
@@ -60,7 +60,7 @@ export function registerPolicyTools(server) {
   server.registerTool(
     "get_leave_rules",
     {
-      description: "Get the rules for a leave type: allowance and notice period",
+      description: "Get the policy rules for one leave type: yearly allowance and notice period. Use for 'how many sick days do I get?' or 'how much notice for annual leave?'. Do NOT use for how many days a person has left (use get_leave_balance).",
       inputSchema: {
         leaveType: z.string().describe("annual, sick or maternity")
       }
@@ -90,7 +90,7 @@ export function registerPolicyTools(server) {
   server.registerTool(
     "get_holidays",
     {
-      description: "Get company holidays between two dates for a location (range up to 366 days)",
+      description: "List company holidays between two dates for a location. Use for 'next holiday', 'holidays in March' or 'is 25 Dec a holiday?'. Convert relative dates like 'next month' into real dates using today's date.",
       inputSchema: {
         from: z.string().describe("Start date, YYYY-MM-DD"),
         to: z.string().describe("End date, YYYY-MM-DD"),
@@ -122,7 +122,7 @@ export function registerPolicyTools(server) {
   server.registerTool(
     "get_onboarding_checklist",
     {
-      description: "Get the onboarding steps for a new joiner role",
+      description: "Get the onboarding steps for a new joiner's role. Use for 'what do I do in my first week as a developer?'. Not for policies or leave.",
       inputSchema: {
         role: z.string().describe("Job role, like developer, tester, hr or manager")
       }

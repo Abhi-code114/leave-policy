@@ -102,7 +102,7 @@
 //     async ({ employeeId }) => {
 //         try {
 //             const response = await fetch(
-//                 `http://localhost:4004/admin/Employees?$filter=employeeId eq '${employeeId}'`
+//                 `http://192.168.0.27:1005/admin/Employees?$filter=employeeId eq '${employeeId}'`
 //             );
 
 //             if (!response.ok) {
@@ -415,9 +415,10 @@ const {
     StreamableHTTPServerTransport
 } = require("@modelcontextprotocol/sdk/server/streamableHttp.js");
 const { z } = require("zod");
-const { registerPolicyTools } = require("./policy_tools");
+const { registerPolicyTools } = require("./policy-tools");
 
 const app = cds.app;
+
 const { SELECT } = cds.ql;
 
 
@@ -495,7 +496,7 @@ async function createServer() {
         async ({ employeeId }) => {
             try {
                 const response = await fetch(
-                    `http://localhost:4004/admin/Employees?$filter=employeeId eq '${employeeId}'`
+                    `http://192.168.0.27:1005/admin/Employees?$filter=employeeId eq '${employeeId}'`
                 );
 
                 if (!response.ok) {
@@ -585,7 +586,7 @@ async function createServer() {
 
             try {
                 const response = await fetch(
-                    `http://localhost:4004/admin/Employees?$filter=employeeName eq '${searchText}'`
+                    `http://192.168.0.27:1005/admin/Employees?$filter=employeeName eq '${searchText}'`
                 );
 
                 const employees = await response.json();
@@ -640,7 +641,7 @@ async function createServer() {
         async ({ teamLeadId }) => {
             try {
                 const response = await fetch(
-                    `http://localhost:4004/admin/TeamLeads?$filter=teamLeadId eq '${teamLeadId}'`
+                    `http://192.168.0.27:1005/admin/TeamLeads?$filter=teamLeadId eq '${teamLeadId}'`
                 );
 
                 const responseText = await response.text();
@@ -704,7 +705,7 @@ async function createServer() {
             try {
 
                 const response = await fetch(
-                    `http://localhost:4004/admin/Clients?$filter=clientId eq '${clientId}'`
+                    `http://192.168.0.27:1005/admin/Clients?$filter=clientId eq '${clientId}'`
                 );
 
                 if (!response.ok) {
@@ -746,6 +747,7 @@ async function createServer() {
 
 
 
+
     // ==========================================
     // 6. GET LEAVE BALANCE
     // ==========================================
@@ -757,25 +759,55 @@ async function createServer() {
             inputSchema: {
                 employeeId: z.string().describe("Employee ID"),
                 leaveType: z.string().optional().describe(
-                    "Leave type such as Casual Leave or Sick Leave"
+                    "Leave type such as Annual Leave or Sick Leave"
                 )
             }
         },
         async ({ employeeId, leaveType }) => {
 
+            console.log("Employee ID:", employeeId);
+            console.log("Leave Type:", leaveType);
+
             try {
 
-                const where = {
-                    employeeId,
-                    ...(leaveType ? { leaveType } : {})
-                };
+                // 1. Build filter
+                let filter = `EmployeeId eq '${employeeId}' and IsActiveEntity eq true`;
 
-                const leaveBalance = await db.run(
-                    SELECT.from("LeaveBalances")
-                        .where(where)
+                if (leaveType) {
+                    filter += ` and LeaveType eq '${leaveType}'`;
+                }
+                const username = 'EMP001';
+                const password = '123';
+                let url = `http://192.168.0.27:1005/admin/leaveRequest?$filter=${encodeURIComponent(filter)}`
+                //let url = `http://192.168.0.27:1005/admin/leaveRequest?$filter=EmployeeId eq '${employeeId}' and LeaveType eq '${leaveType}'`;
+                console.log(url)
+                const credentials = Buffer.from(`${username}:${password}`).toString('base64');
+
+                // 2. Fetch CAP data
+                const response = await fetch(
+                    url, {
+                    headers: {
+                        'Authorization': `Basic ${credentials}`
+                    }
+                }
+
                 );
 
-                if (!leaveBalance || leaveBalance.length === 0) {
+                // 3. Check response
+                if (!response.ok) {
+                    throw new Error(`CAP API Error: ${response.status}`);
+                }
+
+                // 4. Convert response into JSON
+                const data = await response.json();
+
+                // 5. Store records
+                const leaveBalance = data.value || [];
+
+                console.log("Leave Balance:", leaveBalance);
+
+                // 6. Check records
+                if (leaveBalance.length === 0) {
                     return {
                         content: [{
                             type: "text",
@@ -784,6 +816,7 @@ async function createServer() {
                     };
                 }
 
+                // 7. Return records
                 return {
                     content: [{
                         type: "text",
@@ -792,6 +825,9 @@ async function createServer() {
                 };
 
             } catch (error) {
+
+                console.log("Leave Balance Error:", error);
+
                 return {
                     isError: true,
                     content: [{
@@ -800,7 +836,7 @@ async function createServer() {
                     }]
                 };
             }
-        }   
+        }
     );
     await registerPolicyTools(server);
 
