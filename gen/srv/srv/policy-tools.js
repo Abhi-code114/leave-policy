@@ -1,6 +1,14 @@
 import { z } from "zod";
 
-const CAP = process.env.CAP_URL || "http://192.168.0.5:2005/odata/v4/helpdesk";
+// CHANGED 1: your IP changes often (0.8, 0.5, now 0.4). localhost always works
+// because the MCP server and the CAP app run on the same computer.
+const CAP = process.env.CAP_URL || "http://192.168.0.4:2005/odata/v4/helpdesk";
+
+// CHANGED 2 (NEW): the key the MCP server shows to CAP.
+// Employees never type this. It matches the "mcp-server" user in package.json.
+const AUTH = "Basic " + Buffer.from(
+  `${process.env.CAP_USER || "mcp-server"}:${process.env.CAP_PASSWORD || "mcp123"}`
+).toString("base64");
 
 const ok = (data) => ({
   content: [{ type: "text", text: JSON.stringify(data, null, 2) }]
@@ -13,7 +21,8 @@ const fail = (code, message) => ({
 });
 
 async function capGet(path) {
-  const res = await fetch(`${CAP}/${path}`);
+  // CHANGED 3: send the login with the request
+  const res = await fetch(`${CAP}/${path}`, { headers: { Authorization: AUTH } });
   if (!res.ok) throw new Error(`CAP service returned HTTP ${res.status}`);
   return (await res.json()).value || [];
 }
@@ -21,11 +30,13 @@ async function capGet(path) {
 // RAG search: runs inside the CAP app, over its own entities
 async function capSearch(question, topK, scope) {
   const q = encodeURIComponent(question.replace(/'/g, "''"));
-  const res = await fetch(`${CAP}/search(question='${q}',topK=${topK},scope='${scope}')`);
+  // CHANGED 4: send the login with the request
+  const res = await fetch(`${CAP}/search(question='${q}',topK=${topK},scope='${scope}')`, { headers: { Authorization: AUTH } });
   if (!res.ok) throw new Error(`CAP search returned HTTP ${res.status}`);
   return (await res.json()).value || [];
 }
 
+// ---- everything below is exactly as you had it ----
 export function registerPolicyTools(server) {
   // 1. SEARCH POLICY (RAG)
   server.registerTool(

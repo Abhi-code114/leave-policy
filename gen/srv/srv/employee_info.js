@@ -24,7 +24,7 @@ async function createServer() {
 
     // Connect to CAP database
     const db = await cds.connect.to("db");
-    const CAP = "http://192.168.0.27:1005/admin";
+    const CAP = "http://192.168.0.5:1005/admin";
 
 
     // ==========================================
