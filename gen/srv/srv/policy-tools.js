@@ -1,42 +1,54 @@
+// ============================================================
+// OLD HEADER (kept for reference, no longer used)
+// The tools used to call the CAP app over OData. They now read
+// the data that lives inside this MCP server (db/data/*.csv).
+// ============================================================
+// import { z } from "zod";
+//
+// const CAP = process.env.CAP_URL || "http://192.168.0.4:2005/odata/v4/helpdesk";
+//
+// const ok = (data) => ({
+//   content: [{ type: "text", text: JSON.stringify(data, null, 2) }]
+// });
+//
+// const fail = (code, message) => ({
+//   isError: true,
+//   content: [{ type: "text", text: JSON.stringify({ code, message }) }]
+// });
+
+// ============================================================
+// NEW HEADER
+// ============================================================
 import { z } from "zod";
+import cds from "@sap/cds";
+import { search } from "./lib/rag.js";
 
-// CHANGED 1: your IP changes often (0.8, 0.5, now 0.4). localhost always works
-// because the MCP server and the CAP app run on the same computer.
-const CAP = process.env.CAP_URL || "http://192.168.0.4:2005/odata/v4/helpdesk";
-
-// CHANGED 2 (NEW): the key the MCP server shows to CAP.
-// Employees never type this. It matches the "mcp-server" user in package.json.
-const AUTH = "Basic " + Buffer.from(
-  `${process.env.CAP_USER || "mcp-server"}:${process.env.CAP_PASSWORD || "mcp123"}`
-).toString("base64");
+const { SELECT } = cds.ql;
 
 const ok = (data) => ({
   content: [{ type: "text", text: JSON.stringify(data, null, 2) }]
 });
-
 
 const fail = (code, message) => ({
   isError: true,
   content: [{ type: "text", text: JSON.stringify({ code, message }) }]
 });
 
-async function capGet(path) {
-  // CHANGED 3: send the login with the request
-  const res = await fetch(`${CAP}/${path}`, { headers: { Authorization: AUTH } });
-  if (!res.ok) throw new Error(`CAP service returned HTTP ${res.status}`);
-  return (await res.json()).value || [];
-}
+// OLD: read from the CAP app over HTTP
+// async function capGet(path) {
+//   const res = await fetch(`${CAP}/${path}`);
+//   if (!res.ok) throw new Error(`CAP service returned HTTP ${res.status}`);
+//   return (await res.json()).value || [];
+// }
 
-// RAG search: runs inside the CAP app, over its own entities
-async function capSearch(question, topK, scope) {
-  const q = encodeURIComponent(question.replace(/'/g, "''"));
-  // CHANGED 4: send the login with the request
-  const res = await fetch(`${CAP}/search(question='${q}',topK=${topK},scope='${scope}')`, { headers: { Authorization: AUTH } });
-  if (!res.ok) throw new Error(`CAP search returned HTTP ${res.status}`);
-  return (await res.json()).value || [];
-}
+// OLD: RAG search that ran inside the CAP app, over its own entities
+// async function capSearch(question, topK, scope) {
+//   const q = encodeURIComponent(question.replace(/'/g, "''"));
+//   const res = await fetch(`${CAP}/search(question='${q}',topK=${topK},scope='${scope}')`);
+//   if (!res.ok) throw new Error(`CAP search returned HTTP ${res.status}`);
+//   return (await res.json()).value || [];
+// }
 
-// ---- everything below is exactly as you had it ----
 export function registerPolicyTools(server) {
   // 1. SEARCH POLICY (RAG)
   server.registerTool(
@@ -56,7 +68,9 @@ export function registerPolicyTools(server) {
         return fail("INVALID_INPUT", "topK must be a whole number from 1 to 5");
       }
       try {
-        const results = (await capSearch(question, topK, "PolicySections"))
+        // OLD: const results = (await capSearch(question, topK, "PolicySections"))
+        // NEW: search now runs inside this MCP server (srv/lib/rag.js)
+        const results = (await search(question, topK, "PolicySections"))
           .map(({ origin, ...hit }) => hit);
         if (results.length === 0) return fail("NO_RESULT", "No policy passage found");
         return ok(results);
@@ -79,7 +93,9 @@ export function registerPolicyTools(server) {
     async ({ leaveType }) => {
       try {
         const type = leaveType.trim().toLowerCase();
-        const hits = await capSearch(`${type} leave allowance and notice period`, 5, "PolicySections");
+        // OLD: const hits = await capSearch(`${type} leave allowance and notice period`, 5, "PolicySections");
+        // NEW: search now runs inside this MCP server
+        const hits = await search(`${type} leave allowance and notice period`, 5, "PolicySections");
         const rows = hits.filter(h => h.heading.toLowerCase().includes(type));
         if (rows.length === 0) {
           return fail("INVALID_INPUT", `Unknown leave type: ${leaveType}`);
@@ -97,7 +113,7 @@ export function registerPolicyTools(server) {
     }
   );
 
-  // 3. GET HOLIDAYS (exact date lookup in CAP)
+  // 3. GET HOLIDAYS (exact date lookup, now in the MCP server's own database)
   server.registerTool(
     "get_holidays",
     {
@@ -118,9 +134,20 @@ export function registerPolicyTools(server) {
       if (days > 366) return fail("INVALID_RANGE", "Range must be 366 days or less");
 
       try {
-        const loc = location.replace(/'/g, "''");
-        const filter = encodeURIComponent(`date ge ${from} and date le ${to} and location eq '${loc}'`);
-        const rows = await capGet(`Holidays?$filter=${filter}&$orderby=date`);
+        // OLD: read from the CAP app over OData
+        // const loc = location.replace(/'/g, "''");
+        // const filter = encodeURIComponent(`date ge ${from} and date le ${to} and location eq '${loc}'`);
+        // const rows = await capGet(`Holidays?$filter=${filter}&$orderby=date`);
+
+        // NEW: read from this MCP server's own database
+        const { Holidays } = cds.entities("hr.helpdesk");
+        const rows = await cds.db.run(
+          SELECT.from(Holidays)
+            .where({ date: { ">=": from } })
+            .and({ date: { "<=": to } })
+            .and({ location })
+            .orderBy("date")
+        );
         return ok(rows);
       } catch (err) {
         console.error("[get_holidays]", err);
@@ -129,7 +156,7 @@ export function registerPolicyTools(server) {
     }
   );
 
-  // 4. GET ONBOARDING CHECKLIST (exact lookup by role)
+  // 4. GET ONBOARDING CHECKLIST (exact lookup by role, now in the MCP server's own database)
   server.registerTool(
     "get_onboarding_checklist",
     {
@@ -140,9 +167,18 @@ export function registerPolicyTools(server) {
     },
     async ({ role }) => {
       try {
-        const r = role.trim().toLowerCase().replace(/'/g, "''");
-        const filter = encodeURIComponent(`role_ID eq '${r}'`);
-        const rows = await capGet(`OnboardingSteps?$filter=${filter}&$orderby=step`);
+        // OLD: read from the CAP app over OData
+        // const r = role.trim().toLowerCase().replace(/'/g, "''");
+        // const filter = encodeURIComponent(`role_ID eq '${r}'`);
+        // const rows = await capGet(`OnboardingSteps?$filter=${filter}&$orderby=step`);
+
+        // NEW: read from this MCP server's own database
+        const { OnboardingSteps } = cds.entities("hr.helpdesk");
+        const rows = await cds.db.run(
+          SELECT.from(OnboardingSteps)
+            .where({ role_ID: role.trim().toLowerCase() })
+            .orderBy("step")
+        );
         if (rows.length === 0) {
           return fail("NOT_FOUND", `Unknown role: ${role}`);
         }
