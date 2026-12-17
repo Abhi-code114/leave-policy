@@ -24,7 +24,7 @@ async function createServer() {
 
     // Connect to CAP database
     const db = await cds.connect.to("db");
-    const CAP = "http://192.168.0.27:1005/admin";
+    const CAP = "http://localhost:4006/admin";
 
 
     // ==========================================
@@ -121,7 +121,7 @@ async function createServer() {
                         text: error.message
                     }]
                 };
-            }  
+            }
         }
     );
 
@@ -305,65 +305,134 @@ async function createServer() {
 
 
 
-    // ==========================================
-    // 6. GET LEAVE BALANCE
-    // ==========================================
+    //==========================================
+    //6. GET LEAVE BALANCE
+    //==========================================
+
+    // server.registerTool(
+    //     "get_leave_balance",
+    //     {
+    //         description: "Get employee leave balance based on employee ID and optional leave type",
+    //         inputSchema: {
+    //             employeeId: z.string().describe("Employee ID"),
+    //             leaveType: z.string().optional().describe(
+    //                 "Leave type such as Annual Leave or Sick Leave"
+    //             )
+    //         }
+    //     },
+    //     async ({ EmployeeId, leaveType }) => {
+
+    //         console.log("Employee ID:", EmployeeId);
+    //         console.log("Leave Type:", leaveType);
+
+    //         try {
+
+    //             // 1. Build filter
+    //             let filter = `EmployeeId eq '${EmployeeId}' and IsActiveEntity eq true`;
+
+    //             if (leaveType) {
+    //                 filter += ` and LeaveType eq '${leaveType}'`;
+    //             }
+    //             const username = 'EMP001';
+    //             const password = '123';
+    //             let url = `${CAP}/leaveRequest?$filter=${encodeURIComponent(filter)}`
+    //             //let url = `${CAP}/leaveRequest?$filter=EmployeeId eq '${EmployeeId}' and LeaveType eq '${leaveType}'`;
+    //             console.log(url)
+    //             const credentials = Buffer.from(`${username}:${password}`).toString('base64');
+
+    //             // 2. Fetch CAP data
+    //             const response = await fetch(
+    //                 url, {
+    //                 headers: {
+    //                     'Authorization': `Basic ${credentials}`
+    //                 }
+    //             }
+
+    //             );
+
+    //             // 3. Check response
+    //             if (!response.ok) {
+    //                 throw new Error(`CAP API Error: ${response.status}`);
+    //             }
+
+    //             // 4. Convert response into JSON
+    //             const data = await response.json();
+
+    //             // 5. Store records
+    //             const leaveBalance = data.value || [];
+
+    //             console.log("Leave Balance:", leaveBalance);
+
+    //             // 6. Check records
+    //             if (leaveBalance.length === 0) {
+    //                 return {
+    //                     content: [{
+    //                         type: "text",
+    //                         text: "No leave balance records found."
+    //                     }]
+    //                 };
+    //             }
+
+    //             // 7. Return records
+    //             return {
+    //                 content: [{
+    //                     type: "text",
+    //                     text: JSON.stringify(leaveBalance, null, 2)
+    //                 }]
+    //             };
+
+    //         } catch (error) {
+
+    //             console.log("Leave Balance Error:", error);
+
+    //             return {
+    //                 isError: true,
+    //                 content: [{
+    //                     type: "text",
+    //                     text: error.message
+    //                 }]
+    //             };
+    //         }
+    //     }
+    // );
+
+
+
+
 
     server.registerTool(
         "get_leave_balance",
         {
             description: "Get employee leave balance based on employee ID and optional leave type",
             inputSchema: {
-                employeeId: z.string().describe("Employee ID"),
+                EmployeeId: z.string().describe("Employee ID"),
                 leaveType: z.string().optional().describe(
                     "Leave type such as Annual Leave or Sick Leave"
                 )
             }
         },
-        async ({ employeeId, leaveType }) => {
-
-            console.log("Employee ID:", employeeId);
-            console.log("Leave Type:", leaveType);
+        async ({ EmployeeId, leaveType }) => {
 
             try {
 
-                // 1. Build filter
-                let filter = `EmployeeId eq '${employeeId}' and IsActiveEntity eq true`;
+                //let filter = `EmployeeId eq '${EmployeeId}'`;
 
-                if (leaveType) {
-                    filter += ` and LeaveType eq '${leaveType}'`;
-                }
-                const username = 'EMP001';
-                const password = '123';
-                let url = `${CAP}/leaveRequest?$filter=${encodeURIComponent(filter)}`
-                //let url = `${CAP}/leaveRequest?$filter=EmployeeId eq '${employeeId}' and LeaveType eq '${leaveType}'`;
-                console.log(url)
-                const credentials = Buffer.from(`${username}:${password}`).toString('base64');
+                //if (leaveType) {
+                // filter += ` and LeaveType eq '${leaveType}'`;
 
-                // 2. Fetch CAP data
+
                 const response = await fetch(
-                    url, {
-                    headers: {
-                        'Authorization': `Basic ${credentials}`
-                    }
-                }
-
+                    `${CAP}/leaveRequest?$filter=EmployeeId eq '${EmployeeId}'${leaveType ? ` and LeaveType eq '${leaveType}'` : ''}`
                 );
 
-                // 3. Check response
                 if (!response.ok) {
-                    throw new Error(`CAP API Error: ${response.status}`);
+                    throw new Error(`CAP API error: ${response.status}`);
                 }
 
-                // 4. Convert response into JSON
-                const data = await response.json();
+                const result = await response.json();
 
-                // 5. Store records
-                const leaveBalance = data.value || [];
+                const leaveBalance = result.value || [];
 
-                console.log("Leave Balance:", leaveBalance);
-
-                // 6. Check records
                 if (leaveBalance.length === 0) {
                     return {
                         content: [{
@@ -373,7 +442,6 @@ async function createServer() {
                     };
                 }
 
-                // 7. Return records
                 return {
                     content: [{
                         type: "text",
@@ -382,8 +450,6 @@ async function createServer() {
                 };
 
             } catch (error) {
-
-                console.log("Leave Balance Error:", error);
 
                 return {
                     isError: true,
@@ -395,6 +461,9 @@ async function createServer() {
             }
         }
     );
+
+
+
     await registerPolicyTools(server);
 
     return server;
