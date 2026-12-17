@@ -1,0 +1,2 @@
+reportingManagerId,reportingManagerName,reportingManagerEmail,reportingManagerDepartment,reportingManagerDesignation,reportingManagerPhone,createdAt,createdBy,modifiedAt,modifiedBy
+EMP021,Harish,harish.reporting@company.com,Management,Reporting Manager,9300000001,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system

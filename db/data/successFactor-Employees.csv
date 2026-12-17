@@ -1,0 +1,22 @@
+employeeId,employeeName,employeeDesignation,employeeDepartment,employeeEmail,employeePhone,dateOfJoining,employeeSalary,salaryCurrency,projectName,teamLead_teamLeadId,manager_managerId,reportingManager_reportingManagerId,client_clientId,createdAt,createdBy,modifiedAt,modifiedBy
+EMP001,Abhilash,SAP Developer,IT,atukuriabhilash114@gmail.company.com,9000000001,2024-01-15,45000,INR,Internal Project,EMP006,EMP019,EMP021,CL001,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP002,Bharath,Java Developer,IT,bharath@company.com,9000000002,2023-05-10,50000,INR,IBM Project,EMP002,EMP020,EMP021,CL002,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP003,Sasank,Software Developer,IT,sasank@company.com,9000000003,2024-03-20,42000,INR,IBM Project,EMP006,EMP019,EMP021,CL002,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP004,Chandan,SAP Developer,IT,chandan@company.com,9000000004,2023-08-12,48000,INR,Abem Project,EMP004,EMP019,EMP021,CL003,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP005,Anil,UI5 Developer,IT,anil@company.com,9000000005,2024-02-01,40000,INR,Kaust Project,EMP004,EMP019,EMP021,CL004,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP006,Yeshshawi,Team Lead,IT,yeshshawi@company.com,9000000006,2022-06-15,65000,INR,HM Project,EMP006,EMP019,EMP021,CL006,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP007,Manasa,Technical Lead,IT,manasa@company.com,9000000007,2023-01-10,62000,INR,Abem Project,EMP007,EMP019,EMP021,CL003,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP008,Bhagyasri,Software Developer,IT,bhagyasri@company.com,9000000008,2024-04-18,41000,INR,Kaust Project,EMP004,EMP019,EMP021,CL004,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP009,Hemanth,SAP Developer,IT,hemanth@company.com,9000000009,2023-11-05,47000,INR,SAP Labs Project,EMP006,EMP019,EMP021,CL005,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP010,Sruthi,Software Developer,IT,sruthip0222@gmail.com,9000000010,2024-05-20,39000,INR,Internal Project,EMP007,EMP019,EMP021,CL001,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP011,Sravani,Java Developer,IT,s.com,9000000011,2023-09-14,43000,INR,Internal Project,EMP004,EMP019,EMP021,CL001,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP012,Sarani,UI5 Developer,IT,csarani123@gmail.com,9000000012,2024-06-01,40000,INR,Internal Project,EMP007,EMP019,EMP021,CL001,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP013,Srinivas,SAP Developer,IT,srinivas@company.com,9000000013,2022-10-10,55000,INR,Internal Project,EMP017,EMP020,EMP021,CL001,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP014,Srikanth,Java Developer,IT,srikanth@company.com,9000000014,2023-02-15,52000,INR,Internal Project,EMP002,EMP020,EMP021,CL001,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP015,Sudheer,Software Developer,IT,sudheer@company.com,9000000015,2023-07-11,49000,INR,SAP Labs Project,EMP017,EMP020,EMP021,CL005,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP016,SaiChandan,SAP Developer,IT,saichandan@company.com,9000000016,2024-02-20,46000,INR,HM Project,EMP017,EMP020,EMP021,CL006,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP017,Madhuri,Team Lead,IT,madhuri@company.com,9000000017,2022-08-01,64000,INR,SAP Labs Project,EMP017,EMP020,EMP021,CL005,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP018,Bhavya,Software Developer,IT,bhavya@company.com,9000000018,2024-03-12,42000,INR,Kaust Project,EMP017,EMP020,EMP021,CL004,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP019,sandeep,Project Manager,IT,sandeep@company.com,9000000019,2021-04-01,85000,INR,Alpha Project,EMP021,EMP019,EMP021,CL007,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP020,chanran,Project Manager,IT,chanran@company.com,9000000020,2021-06-01,82000,INR,Alpha Project,EMP021,EMP020,EMP021,CL007,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP021,Harish,Senior Manager,Management,harish.employee@company.com,9000000021,2020-01-01,100000,INR,Alpha Project,EMP021,EMP021,EMP021,CL007,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system

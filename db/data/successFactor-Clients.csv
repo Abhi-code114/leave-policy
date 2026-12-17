@@ -1,0 +1,8 @@
+clientId,clientName,clientEmail,clientCompany,clientProject,clientPhone,createdAt,createdBy,modifiedAt,modifiedBy
+CL001,cyInternal,cyinternal@company.com,CY Technologies,Internal Project,9400000001,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+CL002,IBM,ibm@company.com,IBM,Enterprise Development,9400000002,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+CL003,Abem,abem@company.com,Abem,Application Development,9400000003,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+CL004,Kaust,kaust@company.com,Kaust,Software Development,9400000004,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+CL005,SAP Labs,saplabs@company.com,SAP Labs,SAP Development,9400000005,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+CL006,H&M,hm@company.com,H&M,Enterprise Project,9400000006,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+CL007,Alpha,alpha@company.com,Alpha,Alpha Project,9400000007,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system

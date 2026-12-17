@@ -1,0 +1,4 @@
+managerId,managerName,managerEmail,managerDepartment,managerDesignation,managerPhone,client_clientId,repostmanager_reportingManagerId,createdAt,createdBy,modifiedAt,modifiedBy
+EMP019,sandeep,sandeep@company.com,Development,Project Manager,9200000001,CL001,EMP021,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP020,chandran,chandran@company.com,Development,Project Manager,9200000002,CL002,EMP021,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP021,Harish,harish.manager@company.com,Management,Senior Manager,9200000003,CL007,EMP021,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system

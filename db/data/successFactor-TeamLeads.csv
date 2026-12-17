@@ -1,0 +1,7 @@
+teamLeadId,teamLeadName,teamLeadDepartment,teamLeadEmail,teamLeadDesignation,teamLeadPhone,manager_managerId,reportingManager_reportingManagerId,client_clientId,createdAt,createdBy,modifiedAt,modifiedBy
+EMP006,Yeshshawi,Development,yeshshawi@company.com,Technical Team Lead,9100000001,EMP019,EMP021,CL006,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP002,Bharath,Development,bharath.tl@company.com,Technical Team Lead,9100000002,EMP020,EMP021,CL002,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP004,chandan,Development,chandan.tl@company.com,Technical Team Lead,9100000003,EMP019,EMP021,CL004,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP007,Manasa,Development,manasa.tl@company.com,Technical Team Lead,9100000004,EMP019,EMP021,CL003,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP017,Madhuri,Development,madhuri.tl@company.com,Technical Team Lead,9100000005,EMP020,EMP021,CL005,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
+EMP021,Harish,Management,harish.tl@company.com,Technical Team Lead,9100000006,EMP021,EMP021,CL007,2026-12-04T10:00:00.000Z,system,2026-12-04T10:00:00.000Z,system
