@@ -1,9 +1,2196 @@
 {
+  "namespace": "successFactor",
   "definitions": {
-    "SchemaService": {
+    "successFactor.Employees": {
+      "kind": "entity",
+      "includes": [
+        "managed"
+      ],
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "employeeId": {
+          "@mandatory": true,
+          "@title": "Employe ID",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "employeeName": {
+          "@mandatory": true,
+          "@title": "Employee Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "employeeDesignation": {
+          "@mandatory": true,
+          "@title": "Employee Designation",
+          "type": "cds.String",
+          "length": 100
+        },
+        "employeeDepartment": {
+          "@mandatory": true,
+          "@title": "Employee Department",
+          "type": "cds.String",
+          "length": 100
+        },
+        "employeeEmail": {
+          "@mandatory": true,
+          "@assert.format": "^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$",
+          "@title": "Employee Email",
+          "type": "cds.String",
+          "length": 255
+        },
+        "employeePhone": {
+          "@title": "Employee Phone",
+          "type": "cds.String",
+          "length": 20
+        },
+        "dateOfJoining": {
+          "@title": "Date of Joining",
+          "type": "cds.Date"
+        },
+        "employeeSalary": {
+          "@title": "Employee Salary",
+          "@Semantics.amount.currencyCode": "salaryCurrency",
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "salaryCurrency": {
+          "@title": "Salary Currency",
+          "type": "cds.String",
+          "length": 3
+        },
+        "projectName": {
+          "@title": "Project Name",
+          "type": "cds.String",
+          "length": 150
+        },
+        "teamLead": {
+          "@mandatory": true,
+          "@title": "Team Lead",
+          "type": "cds.Association",
+          "target": "successFactor.TeamLeads",
+          "keys": [
+            {
+              "ref": [
+                "teamLeadId"
+              ]
+            }
+          ]
+        },
+        "manager": {
+          "@mandatory": true,
+          "@title": "Manager",
+          "type": "cds.Association",
+          "target": "successFactor.Managers",
+          "keys": [
+            {
+              "ref": [
+                "managerId"
+              ]
+            }
+          ]
+        },
+        "reportingManager": {
+          "@mandatory": true,
+          "@title": "Reporting Manager",
+          "type": "cds.Association",
+          "target": "successFactor.ReportingManagers",
+          "keys": [
+            {
+              "ref": [
+                "reportingManagerId"
+              ]
+            }
+          ]
+        },
+        "client": {
+          "@title": "Client",
+          "type": "cds.Association",
+          "target": "successFactor.Clients",
+          "keys": [
+            {
+              "ref": [
+                "clientId"
+              ]
+            }
+          ]
+        },
+        "leaverequest": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "successFactor.leaveRequest",
+          "on": [
+            {
+              "ref": [
+                "leaverequest",
+                "EmployeeId"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "employeeId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "successFactor.TeamLeads": {
+      "kind": "entity",
+      "includes": [
+        "managed"
+      ],
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "teamLeadId": {
+          "@mandatory": true,
+          "@title": "Team Lead ID",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "teamLeadName": {
+          "@mandatory": true,
+          "@title": "Team Lead Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "teamLeadDepartment": {
+          "@mandatory": true,
+          "@title": "Team Lead Department",
+          "type": "cds.String",
+          "length": 100
+        },
+        "teamLeadEmail": {
+          "@mandatory": true,
+          "@assert.format": "^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$",
+          "@title": "Team Lead Email",
+          "type": "cds.String",
+          "length": 255
+        },
+        "teamLeadDesignation": {
+          "@title": "Team Lead Designation",
+          "type": "cds.String",
+          "length": 100
+        },
+        "teamLeadPhone": {
+          "@title": "Team Lead Phone",
+          "type": "cds.String",
+          "length": 20
+        },
+        "emp": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "successFactor.Employees",
+          "on": [
+            {
+              "ref": [
+                "emp",
+                "teamLead"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "manager": {
+          "type": "cds.Association",
+          "target": "successFactor.Managers",
+          "keys": [
+            {
+              "ref": [
+                "managerId"
+              ]
+            }
+          ]
+        },
+        "reportingManager": {
+          "type": "cds.Association",
+          "target": "successFactor.ReportingManagers",
+          "keys": [
+            {
+              "ref": [
+                "reportingManagerId"
+              ]
+            }
+          ]
+        },
+        "client": {
+          "type": "cds.Association",
+          "target": "successFactor.Clients",
+          "keys": [
+            {
+              "ref": [
+                "clientId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "successFactor.Managers": {
+      "kind": "entity",
+      "includes": [
+        "managed"
+      ],
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "managerId": {
+          "@mandatory": true,
+          "@title": "Manager ID",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "managerName": {
+          "@mandatory": true,
+          "@title": "Manager Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "managerEmail": {
+          "@mandatory": true,
+          "@assert.format": "^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$",
+          "@title": "Manager Email",
+          "type": "cds.String",
+          "length": 255
+        },
+        "managerDepartment": {
+          "@title": "Manager Department",
+          "type": "cds.String",
+          "length": 100
+        },
+        "managerDesignation": {
+          "@title": "Manager Designation",
+          "type": "cds.String",
+          "length": 100
+        },
+        "managerPhone": {
+          "@title": "Manager Phone",
+          "type": "cds.String",
+          "length": 20
+        },
+        "emp": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "successFactor.Employees",
+          "on": [
+            {
+              "ref": [
+                "emp",
+                "manager"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "tls": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "successFactor.TeamLeads",
+          "on": [
+            {
+              "ref": [
+                "tls",
+                "manager"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "client": {
+          "type": "cds.Association",
+          "target": "successFactor.Clients",
+          "keys": [
+            {
+              "ref": [
+                "clientId"
+              ]
+            }
+          ]
+        },
+        "repostmanager": {
+          "type": "cds.Association",
+          "target": "successFactor.ReportingManagers",
+          "keys": [
+            {
+              "ref": [
+                "reportingManagerId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "successFactor.ReportingManagers": {
+      "kind": "entity",
+      "includes": [
+        "managed"
+      ],
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "reportingManagerId": {
+          "@mandatory": true,
+          "@title": "Reporting Manager ID",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "reportingManagerName": {
+          "@mandatory": true,
+          "@title": "Reporting Manager Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "reportingManagerEmail": {
+          "@mandatory": true,
+          "@assert.format": "^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$",
+          "@title": "Reporting Manager Email",
+          "type": "cds.String",
+          "length": 255
+        },
+        "reportingManagerDepartment": {
+          "@title": "Reporting Manager Department",
+          "type": "cds.String",
+          "length": 100
+        },
+        "reportingManagerDesignation": {
+          "@title": "Reporting Manager Designation",
+          "type": "cds.String",
+          "length": 100
+        },
+        "reportingManagerPhone": {
+          "@title": "Reporting Manager Phone",
+          "type": "cds.String",
+          "length": 20
+        },
+        "emp": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "successFactor.Employees",
+          "on": [
+            {
+              "ref": [
+                "emp",
+                "reportingManager"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "tls": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "successFactor.TeamLeads",
+          "on": [
+            {
+              "ref": [
+                "tls",
+                "reportingManager"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "managers": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "successFactor.TeamLeads",
+          "on": [
+            {
+              "ref": [
+                "managers",
+                "reportingManager"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "successFactor.Clients": {
+      "kind": "entity",
+      "includes": [
+        "managed"
+      ],
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "clientId": {
+          "@mandatory": true,
+          "@title": "Client ID",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "clientName": {
+          "@mandatory": true,
+          "@title": "Client Name",
+          "type": "cds.String",
+          "length": 150
+        },
+        "clientEmail": {
+          "@mandatory": true,
+          "@title": "Client Email",
+          "@assert.format": "^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$",
+          "type": "cds.String",
+          "length": 255
+        },
+        "clientCompany": {
+          "@title": "Client Company",
+          "type": "cds.String",
+          "length": 150
+        },
+        "clientProject": {
+          "@title": "Client Project",
+          "type": "cds.String",
+          "length": 150
+        },
+        "clientPhone": {
+          "@title": "Client Phone",
+          "type": "cds.String",
+          "length": 20
+        },
+        "emp": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "successFactor.Employees",
+          "on": [
+            {
+              "ref": [
+                "emp",
+                "client"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "tls": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "successFactor.TeamLeads",
+          "on": [
+            {
+              "ref": [
+                "tls",
+                "client"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "managers": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "successFactor.TeamLeads",
+          "on": [
+            {
+              "ref": [
+                "managers",
+                "client"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "successFactor.leaveRequest": {
+      "kind": "entity",
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "EmployeeId": {
+          "@mandatory": true,
+          "@title": "Employee ID",
+          "type": "cds.String",
+          "length": 100
+        },
+        "LeaveType": {
+          "@mandatory": true,
+          "@title": "Leave Type",
+          "type": "cds.String",
+          "length": 50
+        },
+        "Description": {
+          "@title": "Description",
+          "type": "cds.String",
+          "length": 256
+        },
+        "StartDate": {
+          "@mandatory": true,
+          "@title": "Start Date",
+          "type": "cds.Date"
+        },
+        "EndDate": {
+          "@mandatory": true,
+          "@title": "End Date",
+          "type": "cds.Date"
+        },
+        "TotalDays": {
+          "@readonly": true,
+          "@title": "Total days",
+          "type": "cds.Integer"
+        },
+        "LeadCommits": {
+          "@readonly": true,
+          "@title": "Lead Comments",
+          "type": "cds.String",
+          "length": 256
+        },
+        "ReaminingLeaves": {
+          "@readonly": true,
+          "@title": "Reamining Leaves",
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "@readonly": true,
+          "@title": "Status",
+          "type": "cds.String",
+          "enum": {
+            "Draft": {
+              "val": "Draft"
+            },
+            "Submit": {
+              "val": "Submit"
+            },
+            "Approve": {
+              "val": "Approve"
+            },
+            "Reject": {
+              "val": "Reject"
+            }
+          },
+          "default": {
+            "val": "Submit"
+          }
+        },
+        "emp": {
+          "type": "cds.Association",
+          "target": "successFactor.Employees",
+          "on": [
+            {
+              "ref": [
+                "emp",
+                "employeeId"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "EmployeeId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hr.helpdesk.Policies": {
+      "kind": "entity",
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "title": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "category": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "sections": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "hr.helpdesk.PolicySections",
+          "on": [
+            {
+              "ref": [
+                "sections",
+                "policy"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hr.helpdesk.PolicySections": {
+      "kind": "entity",
+      "includes": [
+        "cuid"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "policy": {
+          "type": "cds.Association",
+          "target": "hr.helpdesk.Policies",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "sectionNo": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "heading": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "content": {
+          "type": "cds.LargeString"
+        }
+      }
+    },
+    "hr.helpdesk.Holidays": {
+      "kind": "entity",
+      "includes": [
+        "cuid"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "date": {
+          "type": "cds.Date"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "location": {
+          "type": "cds.String",
+          "length": 100
+        }
+      }
+    },
+    "hr.helpdesk.Roles": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "steps": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "hr.helpdesk.OnboardingSteps",
+          "on": [
+            {
+              "ref": [
+                "steps",
+                "role"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hr.helpdesk.OnboardingSteps": {
+      "kind": "entity",
+      "@assert.unique.stepPerRole": [
+        {
+          "=": "role"
+        },
+        {
+          "=": "step"
+        }
+      ],
+      "includes": [
+        "cuid"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "role": {
+          "type": "cds.Association",
+          "target": "hr.helpdesk.Roles",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "step": {
+          "type": "cds.Integer"
+        },
+        "title": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 1000
+        }
+      }
+    },
+    "AdminService": {
       "@source": "srv/employee_info.cds",
       "kind": "service",
-      "@path": "/schema"
+      "@path": "/admin"
+    },
+    "AdminService.Employees": {
+      "kind": "entity",
+      "@odata.draft.enabled": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "successFactor.Employees"
+          ]
+        }
+      },
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "employeeId": {
+          "@mandatory": true,
+          "@title": "Employe ID",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "employeeName": {
+          "@mandatory": true,
+          "@title": "Employee Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "employeeDesignation": {
+          "@mandatory": true,
+          "@title": "Employee Designation",
+          "type": "cds.String",
+          "length": 100
+        },
+        "employeeDepartment": {
+          "@mandatory": true,
+          "@title": "Employee Department",
+          "type": "cds.String",
+          "length": 100
+        },
+        "employeeEmail": {
+          "@mandatory": true,
+          "@assert.format": "^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$",
+          "@title": "Employee Email",
+          "type": "cds.String",
+          "length": 255
+        },
+        "employeePhone": {
+          "@title": "Employee Phone",
+          "type": "cds.String",
+          "length": 20
+        },
+        "dateOfJoining": {
+          "@title": "Date of Joining",
+          "type": "cds.Date"
+        },
+        "employeeSalary": {
+          "@title": "Employee Salary",
+          "@Semantics.amount.currencyCode": "salaryCurrency",
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "salaryCurrency": {
+          "@title": "Salary Currency",
+          "type": "cds.String",
+          "length": 3
+        },
+        "projectName": {
+          "@title": "Project Name",
+          "type": "cds.String",
+          "length": 150
+        },
+        "teamLead": {
+          "@mandatory": true,
+          "@title": "Team Lead",
+          "type": "cds.Association",
+          "target": "AdminService.TeamLeads",
+          "keys": [
+            {
+              "ref": [
+                "teamLeadId"
+              ]
+            }
+          ]
+        },
+        "manager": {
+          "@mandatory": true,
+          "@title": "Manager",
+          "type": "cds.Association",
+          "target": "AdminService.Managers",
+          "keys": [
+            {
+              "ref": [
+                "managerId"
+              ]
+            }
+          ]
+        },
+        "reportingManager": {
+          "@mandatory": true,
+          "@title": "Reporting Manager",
+          "type": "cds.Association",
+          "target": "AdminService.ReportingManagers",
+          "keys": [
+            {
+              "ref": [
+                "reportingManagerId"
+              ]
+            }
+          ]
+        },
+        "client": {
+          "@title": "Client",
+          "type": "cds.Association",
+          "target": "AdminService.Clients",
+          "keys": [
+            {
+              "ref": [
+                "clientId"
+              ]
+            }
+          ]
+        },
+        "leaverequest": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "AdminService.leaveRequest",
+          "on": [
+            {
+              "ref": [
+                "leaverequest",
+                "EmployeeId"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "employeeId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "AdminService.TeamLeads": {
+      "kind": "entity",
+      "@odata.draft.enabled": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "successFactor.TeamLeads"
+          ]
+        }
+      },
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "teamLeadId": {
+          "@mandatory": true,
+          "@title": "Team Lead ID",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "teamLeadName": {
+          "@mandatory": true,
+          "@title": "Team Lead Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "teamLeadDepartment": {
+          "@mandatory": true,
+          "@title": "Team Lead Department",
+          "type": "cds.String",
+          "length": 100
+        },
+        "teamLeadEmail": {
+          "@mandatory": true,
+          "@assert.format": "^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$",
+          "@title": "Team Lead Email",
+          "type": "cds.String",
+          "length": 255
+        },
+        "teamLeadDesignation": {
+          "@title": "Team Lead Designation",
+          "type": "cds.String",
+          "length": 100
+        },
+        "teamLeadPhone": {
+          "@title": "Team Lead Phone",
+          "type": "cds.String",
+          "length": 20
+        },
+        "emp": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "AdminService.Employees",
+          "on": [
+            {
+              "ref": [
+                "emp",
+                "teamLead"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "manager": {
+          "type": "cds.Association",
+          "target": "AdminService.Managers",
+          "keys": [
+            {
+              "ref": [
+                "managerId"
+              ]
+            }
+          ]
+        },
+        "reportingManager": {
+          "type": "cds.Association",
+          "target": "AdminService.ReportingManagers",
+          "keys": [
+            {
+              "ref": [
+                "reportingManagerId"
+              ]
+            }
+          ]
+        },
+        "client": {
+          "type": "cds.Association",
+          "target": "AdminService.Clients",
+          "keys": [
+            {
+              "ref": [
+                "clientId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "AdminService.Managers": {
+      "kind": "entity",
+      "@odata.draft.enabled": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "successFactor.Managers"
+          ]
+        }
+      },
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "managerId": {
+          "@mandatory": true,
+          "@title": "Manager ID",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "managerName": {
+          "@mandatory": true,
+          "@title": "Manager Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "managerEmail": {
+          "@mandatory": true,
+          "@assert.format": "^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$",
+          "@title": "Manager Email",
+          "type": "cds.String",
+          "length": 255
+        },
+        "managerDepartment": {
+          "@title": "Manager Department",
+          "type": "cds.String",
+          "length": 100
+        },
+        "managerDesignation": {
+          "@title": "Manager Designation",
+          "type": "cds.String",
+          "length": 100
+        },
+        "managerPhone": {
+          "@title": "Manager Phone",
+          "type": "cds.String",
+          "length": 20
+        },
+        "emp": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "AdminService.Employees",
+          "on": [
+            {
+              "ref": [
+                "emp",
+                "manager"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "tls": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "AdminService.TeamLeads",
+          "on": [
+            {
+              "ref": [
+                "tls",
+                "manager"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "client": {
+          "type": "cds.Association",
+          "target": "AdminService.Clients",
+          "keys": [
+            {
+              "ref": [
+                "clientId"
+              ]
+            }
+          ]
+        },
+        "repostmanager": {
+          "type": "cds.Association",
+          "target": "AdminService.ReportingManagers",
+          "keys": [
+            {
+              "ref": [
+                "reportingManagerId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "AdminService.ReportingManagers": {
+      "kind": "entity",
+      "@odata.draft.enabled": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "successFactor.ReportingManagers"
+          ]
+        }
+      },
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "reportingManagerId": {
+          "@mandatory": true,
+          "@title": "Reporting Manager ID",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "reportingManagerName": {
+          "@mandatory": true,
+          "@title": "Reporting Manager Name",
+          "type": "cds.String",
+          "length": 100
+        },
+        "reportingManagerEmail": {
+          "@mandatory": true,
+          "@assert.format": "^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$",
+          "@title": "Reporting Manager Email",
+          "type": "cds.String",
+          "length": 255
+        },
+        "reportingManagerDepartment": {
+          "@title": "Reporting Manager Department",
+          "type": "cds.String",
+          "length": 100
+        },
+        "reportingManagerDesignation": {
+          "@title": "Reporting Manager Designation",
+          "type": "cds.String",
+          "length": 100
+        },
+        "reportingManagerPhone": {
+          "@title": "Reporting Manager Phone",
+          "type": "cds.String",
+          "length": 20
+        },
+        "emp": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "AdminService.Employees",
+          "on": [
+            {
+              "ref": [
+                "emp",
+                "reportingManager"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "tls": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "AdminService.TeamLeads",
+          "on": [
+            {
+              "ref": [
+                "tls",
+                "reportingManager"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "managers": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "AdminService.TeamLeads",
+          "on": [
+            {
+              "ref": [
+                "managers",
+                "reportingManager"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "AdminService.Clients": {
+      "kind": "entity",
+      "@odata.draft.enabled": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "successFactor.Clients"
+          ]
+        }
+      },
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "clientId": {
+          "@mandatory": true,
+          "@title": "Client ID",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "clientName": {
+          "@mandatory": true,
+          "@title": "Client Name",
+          "type": "cds.String",
+          "length": 150
+        },
+        "clientEmail": {
+          "@mandatory": true,
+          "@title": "Client Email",
+          "@assert.format": "^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$",
+          "type": "cds.String",
+          "length": 255
+        },
+        "clientCompany": {
+          "@title": "Client Company",
+          "type": "cds.String",
+          "length": 150
+        },
+        "clientProject": {
+          "@title": "Client Project",
+          "type": "cds.String",
+          "length": 150
+        },
+        "clientPhone": {
+          "@title": "Client Phone",
+          "type": "cds.String",
+          "length": 20
+        },
+        "emp": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "AdminService.Employees",
+          "on": [
+            {
+              "ref": [
+                "emp",
+                "client"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "tls": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "AdminService.TeamLeads",
+          "on": [
+            {
+              "ref": [
+                "tls",
+                "client"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "managers": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "AdminService.TeamLeads",
+          "on": [
+            {
+              "ref": [
+                "managers",
+                "client"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "AdminService.leaveRequest": {
+      "kind": "entity",
+      "@odata.draft.enabled": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "successFactor.leaveRequest"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "EmployeeId": {
+          "@Common.FieldControl": {
+            "#": "ReadOnly"
+          },
+          "@mandatory": true,
+          "@title": "Employee ID",
+          "type": "cds.String",
+          "length": 100
+        },
+        "LeaveType": {
+          "@mandatory": true,
+          "@title": "Leave Type",
+          "type": "cds.String",
+          "length": 50
+        },
+        "Description": {
+          "@title": "Description",
+          "type": "cds.String",
+          "length": 256
+        },
+        "StartDate": {
+          "@mandatory": true,
+          "@title": "Start Date",
+          "type": "cds.Date"
+        },
+        "EndDate": {
+          "@mandatory": true,
+          "@title": "End Date",
+          "type": "cds.Date"
+        },
+        "TotalDays": {
+          "@readonly": true,
+          "@title": "Total days",
+          "type": "cds.Integer"
+        },
+        "LeadCommits": {
+          "@readonly": true,
+          "@title": "Lead Comments",
+          "type": "cds.String",
+          "length": 256
+        },
+        "ReaminingLeaves": {
+          "@readonly": true,
+          "@title": "Reamining Leaves",
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "@readonly": true,
+          "@title": "Status",
+          "type": "cds.String",
+          "enum": {
+            "Draft": {
+              "val": "Draft"
+            },
+            "Submit": {
+              "val": "Submit"
+            },
+            "Approve": {
+              "val": "Approve"
+            },
+            "Reject": {
+              "val": "Reject"
+            }
+          },
+          "default": {
+            "val": "Submit"
+          }
+        },
+        "emp": {
+          "type": "cds.Association",
+          "target": "AdminService.Employees",
+          "on": [
+            {
+              "ref": [
+                "emp",
+                "employeeId"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "EmployeeId"
+              ]
+            }
+          ]
+        }
+      }
     },
     "cds.outbox.Messages": {
       "kind": "entity",
@@ -50,6 +2237,770 @@
         "appid": {
           "type": "cds.String",
           "length": 255
+        }
+      }
+    },
+    "Language": {
+      "kind": "type",
+      "@title": "{i18n>Language}",
+      "@description": "{i18n>LanguageCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Languages",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Currency": {
+      "kind": "type",
+      "@title": "{i18n>Currency}",
+      "@description": "{i18n>CurrencyCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Currencies",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Country": {
+      "kind": "type",
+      "@title": "{i18n>Country}",
+      "@description": "{i18n>CountryCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Countries",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Timezone": {
+      "kind": "type",
+      "type": "cds.Association",
+      "target": "sap.common.Timezones",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "sap.common": {
+      "kind": "context"
+    },
+    "sap.common.Locale": {
+      "kind": "type",
+      "@title": "{i18n>LanguageCode}",
+      "type": "cds.String",
+      "length": 14
+    },
+    "sap.common.Languages": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@Common.Text": {
+            "=": "name"
+          },
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Languages.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Languages.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Countries": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CountryCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Countries.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Countries.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Currencies": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "symbol": {
+          "@title": "{i18n>CurrencySymbol}",
+          "type": "cds.String",
+          "length": 5
+        },
+        "minorUnit": {
+          "@title": "{i18n>CurrencyMinorUnit}",
+          "type": "cds.Int16"
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Timezones": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>TimeZoneCode}",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Timezones.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Timezones.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.CodeList": {
+      "kind": "aspect",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        }
+      }
+    },
+    "sap.common.TextsAspect": {
+      "kind": "aspect",
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        }
+      }
+    },
+    "sap.common.FlowHistory": {
+      "kind": "aspect",
+      "@cds.persistence.skip": "if-unused",
+      "elements": {
+        "transitions_": {
+          "@odata.draft.enabled": false,
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "targetAspect": {
+            "elements": {
+              "timestamp": {
+                "@cds.on.insert": {
+                  "=": "$now"
+                },
+                "@UI.HiddenFilter": true,
+                "@UI.ExcludeFromNavigationContext": true,
+                "@Core.Immutable": true,
+                "@title": "{i18n>CreatedAt}",
+                "@readonly": true,
+                "key": true,
+                "type": {
+                  "ref": [
+                    "managed",
+                    "createdAt"
+                  ]
+                }
+              },
+              "user": {
+                "@cds.on.insert": {
+                  "=": "$user"
+                },
+                "@UI.HiddenFilter": true,
+                "@UI.ExcludeFromNavigationContext": true,
+                "@Core.Immutable": true,
+                "@title": "{i18n>CreatedBy}",
+                "@readonly": true,
+                "@description": "{i18n>UserID.Description}",
+                "type": {
+                  "ref": [
+                    "managed",
+                    "createdBy"
+                  ]
+                },
+                "length": 255
+              },
+              "status": {
+                "type": "cds.String"
+              },
+              "comment": {
+                "type": "cds.String"
+              }
+            }
+          }
+        }
+      }
+    },
+    "cuid": {
+      "kind": "aspect",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        }
+      }
+    },
+    "managed": {
+      "kind": "aspect",
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        }
+      }
+    },
+    "temporal": {
+      "kind": "aspect",
+      "elements": {
+        "validFrom": {
+          "@cds.valid.from": true,
+          "type": "cds.Timestamp"
+        },
+        "validTo": {
+          "@cds.valid.to": true,
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "User": {
+      "kind": "type",
+      "@title": "{i18n>UserID}",
+      "@description": "{i18n>UserID.Description}",
+      "type": "cds.String",
+      "length": 255
+    },
+    "sap.common.Languages.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@Common.Text": {
+            "=": "name"
+          },
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        }
+      }
+    },
+    "sap.common.Countries.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CountryCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "sap.common.Currencies.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "sap.common.Timezones.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>TimeZoneCode}",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
         }
       }
     }

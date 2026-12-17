@@ -1,0 +1,1104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Validation.V1.xml">
+    <edmx:Include Alias="Validation" Namespace="Org.OData.Validation.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="AdminService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Employees" EntityType="AdminService.Employees">
+          <NavigationPropertyBinding Path="teamLead" Target="TeamLeads"/>
+          <NavigationPropertyBinding Path="manager" Target="Managers"/>
+          <NavigationPropertyBinding Path="reportingManager" Target="ReportingManagers"/>
+          <NavigationPropertyBinding Path="client" Target="Clients"/>
+          <NavigationPropertyBinding Path="leaverequest" Target="leaveRequest"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="Employees"/>
+        </EntitySet>
+        <EntitySet Name="TeamLeads" EntityType="AdminService.TeamLeads">
+          <NavigationPropertyBinding Path="emp" Target="Employees"/>
+          <NavigationPropertyBinding Path="manager" Target="Managers"/>
+          <NavigationPropertyBinding Path="reportingManager" Target="ReportingManagers"/>
+          <NavigationPropertyBinding Path="client" Target="Clients"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="TeamLeads"/>
+        </EntitySet>
+        <EntitySet Name="Managers" EntityType="AdminService.Managers">
+          <NavigationPropertyBinding Path="emp" Target="Employees"/>
+          <NavigationPropertyBinding Path="tls" Target="TeamLeads"/>
+          <NavigationPropertyBinding Path="client" Target="Clients"/>
+          <NavigationPropertyBinding Path="repostmanager" Target="ReportingManagers"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="Managers"/>
+        </EntitySet>
+        <EntitySet Name="ReportingManagers" EntityType="AdminService.ReportingManagers">
+          <NavigationPropertyBinding Path="emp" Target="Employees"/>
+          <NavigationPropertyBinding Path="tls" Target="TeamLeads"/>
+          <NavigationPropertyBinding Path="managers" Target="TeamLeads"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="ReportingManagers"/>
+        </EntitySet>
+        <EntitySet Name="Clients" EntityType="AdminService.Clients">
+          <NavigationPropertyBinding Path="emp" Target="Employees"/>
+          <NavigationPropertyBinding Path="tls" Target="TeamLeads"/>
+          <NavigationPropertyBinding Path="managers" Target="TeamLeads"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="Clients"/>
+        </EntitySet>
+        <EntitySet Name="leaveRequest" EntityType="AdminService.leaveRequest">
+          <NavigationPropertyBinding Path="emp" Target="Employees"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="leaveRequest"/>
+        </EntitySet>
+      </EntityContainer>
+      <EntityType Name="Employees">
+        <Key>
+          <PropertyRef Name="employeeId"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="employeeId" Type="Edm.String" MaxLength="100" Nullable="false"/>
+        <Property Name="employeeName" Type="Edm.String" MaxLength="100"/>
+        <Property Name="employeeDesignation" Type="Edm.String" MaxLength="100"/>
+        <Property Name="employeeDepartment" Type="Edm.String" MaxLength="100"/>
+        <Property Name="employeeEmail" Type="Edm.String" MaxLength="255"/>
+        <Property Name="employeePhone" Type="Edm.String" MaxLength="20"/>
+        <Property Name="dateOfJoining" Type="Edm.Date"/>
+        <Property Name="employeeSalary" Type="Edm.Decimal" Precision="15" Scale="2"/>
+        <Property Name="salaryCurrency" Type="Edm.String" MaxLength="3"/>
+        <Property Name="projectName" Type="Edm.String" MaxLength="150"/>
+        <NavigationProperty Name="teamLead" Type="AdminService.TeamLeads" Partner="emp">
+          <ReferentialConstraint Property="teamLead_teamLeadId" ReferencedProperty="teamLeadId"/>
+        </NavigationProperty>
+        <Property Name="teamLead_teamLeadId" Type="Edm.String" MaxLength="100"/>
+        <NavigationProperty Name="manager" Type="AdminService.Managers" Partner="emp">
+          <ReferentialConstraint Property="manager_managerId" ReferencedProperty="managerId"/>
+        </NavigationProperty>
+        <Property Name="manager_managerId" Type="Edm.String" MaxLength="100"/>
+        <NavigationProperty Name="reportingManager" Type="AdminService.ReportingManagers" Partner="emp">
+          <ReferentialConstraint Property="reportingManager_reportingManagerId" ReferencedProperty="reportingManagerId"/>
+        </NavigationProperty>
+        <Property Name="reportingManager_reportingManagerId" Type="Edm.String" MaxLength="100"/>
+        <NavigationProperty Name="client" Type="AdminService.Clients" Partner="emp">
+          <ReferentialConstraint Property="client_clientId" ReferencedProperty="clientId"/>
+        </NavigationProperty>
+        <Property Name="client_clientId" Type="Edm.String" MaxLength="100"/>
+        <NavigationProperty Name="leaverequest" Type="Collection(AdminService.leaveRequest)"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="AdminService.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="AdminService.Employees"/>
+        <Property Name="DraftMessages" Type="Collection(AdminService.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
+      </EntityType>
+      <EntityType Name="TeamLeads">
+        <Key>
+          <PropertyRef Name="teamLeadId"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="teamLeadId" Type="Edm.String" MaxLength="100" Nullable="false"/>
+        <Property Name="teamLeadName" Type="Edm.String" MaxLength="100"/>
+        <Property Name="teamLeadDepartment" Type="Edm.String" MaxLength="100"/>
+        <Property Name="teamLeadEmail" Type="Edm.String" MaxLength="255"/>
+        <Property Name="teamLeadDesignation" Type="Edm.String" MaxLength="100"/>
+        <Property Name="teamLeadPhone" Type="Edm.String" MaxLength="20"/>
+        <NavigationProperty Name="emp" Type="Collection(AdminService.Employees)" Partner="teamLead"/>
+        <NavigationProperty Name="manager" Type="AdminService.Managers" Partner="tls">
+          <ReferentialConstraint Property="manager_managerId" ReferencedProperty="managerId"/>
+        </NavigationProperty>
+        <Property Name="manager_managerId" Type="Edm.String" MaxLength="100"/>
+        <NavigationProperty Name="reportingManager" Type="AdminService.ReportingManagers" Partner="tls">
+          <ReferentialConstraint Property="reportingManager_reportingManagerId" ReferencedProperty="reportingManagerId"/>
+        </NavigationProperty>
+        <Property Name="reportingManager_reportingManagerId" Type="Edm.String" MaxLength="100"/>
+        <NavigationProperty Name="client" Type="AdminService.Clients" Partner="tls">
+          <ReferentialConstraint Property="client_clientId" ReferencedProperty="clientId"/>
+        </NavigationProperty>
+        <Property Name="client_clientId" Type="Edm.String" MaxLength="100"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="AdminService.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="AdminService.TeamLeads"/>
+        <Property Name="DraftMessages" Type="Collection(AdminService.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
+      </EntityType>
+      <EntityType Name="Managers">
+        <Key>
+          <PropertyRef Name="managerId"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="managerId" Type="Edm.String" MaxLength="100" Nullable="false"/>
+        <Property Name="managerName" Type="Edm.String" MaxLength="100"/>
+        <Property Name="managerEmail" Type="Edm.String" MaxLength="255"/>
+        <Property Name="managerDepartment" Type="Edm.String" MaxLength="100"/>
+        <Property Name="managerDesignation" Type="Edm.String" MaxLength="100"/>
+        <Property Name="managerPhone" Type="Edm.String" MaxLength="20"/>
+        <NavigationProperty Name="emp" Type="Collection(AdminService.Employees)" Partner="manager"/>
+        <NavigationProperty Name="tls" Type="Collection(AdminService.TeamLeads)" Partner="manager"/>
+        <NavigationProperty Name="client" Type="AdminService.Clients">
+          <ReferentialConstraint Property="client_clientId" ReferencedProperty="clientId"/>
+        </NavigationProperty>
+        <Property Name="client_clientId" Type="Edm.String" MaxLength="100"/>
+        <NavigationProperty Name="repostmanager" Type="AdminService.ReportingManagers">
+          <ReferentialConstraint Property="repostmanager_reportingManagerId" ReferencedProperty="reportingManagerId"/>
+        </NavigationProperty>
+        <Property Name="repostmanager_reportingManagerId" Type="Edm.String" MaxLength="100"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="AdminService.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="AdminService.Managers"/>
+        <Property Name="DraftMessages" Type="Collection(AdminService.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
+      </EntityType>
+      <EntityType Name="ReportingManagers">
+        <Key>
+          <PropertyRef Name="reportingManagerId"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="reportingManagerId" Type="Edm.String" MaxLength="100" Nullable="false"/>
+        <Property Name="reportingManagerName" Type="Edm.String" MaxLength="100"/>
+        <Property Name="reportingManagerEmail" Type="Edm.String" MaxLength="255"/>
+        <Property Name="reportingManagerDepartment" Type="Edm.String" MaxLength="100"/>
+        <Property Name="reportingManagerDesignation" Type="Edm.String" MaxLength="100"/>
+        <Property Name="reportingManagerPhone" Type="Edm.String" MaxLength="20"/>
+        <NavigationProperty Name="emp" Type="Collection(AdminService.Employees)" Partner="reportingManager"/>
+        <NavigationProperty Name="tls" Type="Collection(AdminService.TeamLeads)" Partner="reportingManager"/>
+        <NavigationProperty Name="managers" Type="Collection(AdminService.TeamLeads)"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="AdminService.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="AdminService.ReportingManagers"/>
+        <Property Name="DraftMessages" Type="Collection(AdminService.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
+      </EntityType>
+      <EntityType Name="Clients">
+        <Key>
+          <PropertyRef Name="clientId"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="clientId" Type="Edm.String" MaxLength="100" Nullable="false"/>
+        <Property Name="clientName" Type="Edm.String" MaxLength="150"/>
+        <Property Name="clientEmail" Type="Edm.String" MaxLength="255"/>
+        <Property Name="clientCompany" Type="Edm.String" MaxLength="150"/>
+        <Property Name="clientProject" Type="Edm.String" MaxLength="150"/>
+        <Property Name="clientPhone" Type="Edm.String" MaxLength="20"/>
+        <NavigationProperty Name="emp" Type="Collection(AdminService.Employees)" Partner="client"/>
+        <NavigationProperty Name="tls" Type="Collection(AdminService.TeamLeads)" Partner="client"/>
+        <NavigationProperty Name="managers" Type="Collection(AdminService.TeamLeads)"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="AdminService.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="AdminService.Clients"/>
+        <Property Name="DraftMessages" Type="Collection(AdminService.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
+      </EntityType>
+      <EntityType Name="leaveRequest">
+        <Key>
+          <PropertyRef Name="ID"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="EmployeeId" Type="Edm.String" MaxLength="100"/>
+        <Property Name="LeaveType" Type="Edm.String" MaxLength="50"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="256"/>
+        <Property Name="StartDate" Type="Edm.Date"/>
+        <Property Name="EndDate" Type="Edm.Date"/>
+        <Property Name="TotalDays" Type="Edm.Int32"/>
+        <Property Name="LeadCommits" Type="Edm.String" MaxLength="256"/>
+        <Property Name="ReaminingLeaves" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String" DefaultValue="Submit"/>
+        <NavigationProperty Name="emp" Type="AdminService.Employees">
+          <ReferentialConstraint Property="EmployeeId" ReferencedProperty="employeeId"/>
+        </NavigationProperty>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="AdminService.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="AdminService.leaveRequest"/>
+        <Property Name="DraftMessages" Type="Collection(AdminService.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
+      </EntityType>
+      <EntityType Name="DraftAdministrativeData">
+        <Key>
+          <PropertyRef Name="DraftUUID"/>
+        </Key>
+        <Property Name="DraftUUID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="256"/>
+        <Property Name="DraftIsCreatedByMe" Type="Edm.Boolean"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="256"/>
+        <Property Name="InProcessByUser" Type="Edm.String" MaxLength="256"/>
+        <Property Name="DraftIsProcessedByMe" Type="Edm.Boolean"/>
+      </EntityType>
+      <ComplexType Name="DRAFT_DraftAdministrativeData_DraftMessage">
+        <Property Name="code" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="target" Type="Edm.String"/>
+        <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="true"/>
+        <Property Name="transition" Type="Edm.Boolean"/>
+        <Property Name="numericSeverity" Type="Edm.Byte"/>
+        <Property Name="longtextUrl" Type="Edm.String"/>
+      </ComplexType>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.Employees"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="AdminService.Employees"/>
+      </Action>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.TeamLeads"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="AdminService.TeamLeads"/>
+      </Action>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.Managers"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="AdminService.Managers"/>
+      </Action>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.ReportingManagers"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="AdminService.ReportingManagers"/>
+      </Action>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.Clients"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="AdminService.Clients"/>
+      </Action>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.leaveRequest"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="AdminService.leaveRequest"/>
+      </Action>
+      <Action Name="draftActivate" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.Employees"/>
+        <ReturnType Type="AdminService.Employees"/>
+      </Action>
+      <Action Name="draftActivate" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.TeamLeads"/>
+        <ReturnType Type="AdminService.TeamLeads"/>
+      </Action>
+      <Action Name="draftActivate" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.Managers"/>
+        <ReturnType Type="AdminService.Managers"/>
+      </Action>
+      <Action Name="draftActivate" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.ReportingManagers"/>
+        <ReturnType Type="AdminService.ReportingManagers"/>
+      </Action>
+      <Action Name="draftActivate" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.Clients"/>
+        <ReturnType Type="AdminService.Clients"/>
+      </Action>
+      <Action Name="draftActivate" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.leaveRequest"/>
+        <ReturnType Type="AdminService.leaveRequest"/>
+      </Action>
+      <Action Name="draftEdit" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.Employees"/>
+        <Parameter Name="PreserveChanges" Type="Edm.Boolean"/>
+        <ReturnType Type="AdminService.Employees"/>
+      </Action>
+      <Action Name="draftEdit" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.TeamLeads"/>
+        <Parameter Name="PreserveChanges" Type="Edm.Boolean"/>
+        <ReturnType Type="AdminService.TeamLeads"/>
+      </Action>
+      <Action Name="draftEdit" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.Managers"/>
+        <Parameter Name="PreserveChanges" Type="Edm.Boolean"/>
+        <ReturnType Type="AdminService.Managers"/>
+      </Action>
+      <Action Name="draftEdit" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.ReportingManagers"/>
+        <Parameter Name="PreserveChanges" Type="Edm.Boolean"/>
+        <ReturnType Type="AdminService.ReportingManagers"/>
+      </Action>
+      <Action Name="draftEdit" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.Clients"/>
+        <Parameter Name="PreserveChanges" Type="Edm.Boolean"/>
+        <ReturnType Type="AdminService.Clients"/>
+      </Action>
+      <Action Name="draftEdit" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="AdminService.leaveRequest"/>
+        <Parameter Name="PreserveChanges" Type="Edm.Boolean"/>
+        <ReturnType Type="AdminService.leaveRequest"/>
+      </Action>
+      <Annotations Target="AdminService.EntityContainer">
+        <Annotation Term="Common.AddressViaNavigationPath" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees">
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages" Path="DraftMessages"/>
+      </Annotations>
+      <Annotations Target="AdminService.EntityContainer/Employees">
+        <Annotation Term="Common.DraftRoot">
+          <Record Type="Common.DraftRootType">
+            <PropertyValue Property="ActivationAction" String="AdminService.draftActivate"/>
+            <PropertyValue Property="EditAction" String="AdminService.draftEdit"/>
+            <PropertyValue Property="PreparationAction" String="AdminService.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/employeeId">
+        <Annotation Term="Common.Label" String="Employe ID"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/employeeName">
+        <Annotation Term="Common.Label" String="Employee Name"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/employeeDesignation">
+        <Annotation Term="Common.Label" String="Employee Designation"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/employeeDepartment">
+        <Annotation Term="Common.Label" String="Employee Department"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/employeeEmail">
+        <Annotation Term="Common.Label" String="Employee Email"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+        <Annotation Term="Validation.Pattern" String="^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/employeePhone">
+        <Annotation Term="Common.Label" String="Employee Phone"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/dateOfJoining">
+        <Annotation Term="Common.Label" String="Date of Joining"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/employeeSalary">
+        <Annotation Term="Common.Label" String="Employee Salary"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/salaryCurrency">
+        <Annotation Term="Common.Label" String="Salary Currency"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/projectName">
+        <Annotation Term="Common.Label" String="Project Name"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/teamLead">
+        <Annotation Term="Common.Label" String="Team Lead"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/teamLead_teamLeadId">
+        <Annotation Term="Common.Label" String="Team Lead"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/manager">
+        <Annotation Term="Common.Label" String="Manager"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/manager_managerId">
+        <Annotation Term="Common.Label" String="Manager"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/reportingManager">
+        <Annotation Term="Common.Label" String="Reporting Manager"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/reportingManager_reportingManagerId">
+        <Annotation Term="Common.Label" String="Reporting Manager"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/client">
+        <Annotation Term="Common.Label" String="Client"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/client_clientId">
+        <Annotation Term="Common.Label" String="Client"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Employees/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads">
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages" Path="DraftMessages"/>
+      </Annotations>
+      <Annotations Target="AdminService.EntityContainer/TeamLeads">
+        <Annotation Term="Common.DraftRoot">
+          <Record Type="Common.DraftRootType">
+            <PropertyValue Property="ActivationAction" String="AdminService.draftActivate"/>
+            <PropertyValue Property="EditAction" String="AdminService.draftEdit"/>
+            <PropertyValue Property="PreparationAction" String="AdminService.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/teamLeadId">
+        <Annotation Term="Common.Label" String="Team Lead ID"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/teamLeadName">
+        <Annotation Term="Common.Label" String="Team Lead Name"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/teamLeadDepartment">
+        <Annotation Term="Common.Label" String="Team Lead Department"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/teamLeadEmail">
+        <Annotation Term="Common.Label" String="Team Lead Email"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+        <Annotation Term="Validation.Pattern" String="^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/teamLeadDesignation">
+        <Annotation Term="Common.Label" String="Team Lead Designation"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/teamLeadPhone">
+        <Annotation Term="Common.Label" String="Team Lead Phone"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.TeamLeads/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers">
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages" Path="DraftMessages"/>
+      </Annotations>
+      <Annotations Target="AdminService.EntityContainer/Managers">
+        <Annotation Term="Common.DraftRoot">
+          <Record Type="Common.DraftRootType">
+            <PropertyValue Property="ActivationAction" String="AdminService.draftActivate"/>
+            <PropertyValue Property="EditAction" String="AdminService.draftEdit"/>
+            <PropertyValue Property="PreparationAction" String="AdminService.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/managerId">
+        <Annotation Term="Common.Label" String="Manager ID"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/managerName">
+        <Annotation Term="Common.Label" String="Manager Name"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/managerEmail">
+        <Annotation Term="Common.Label" String="Manager Email"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+        <Annotation Term="Validation.Pattern" String="^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/managerDepartment">
+        <Annotation Term="Common.Label" String="Manager Department"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/managerDesignation">
+        <Annotation Term="Common.Label" String="Manager Designation"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/managerPhone">
+        <Annotation Term="Common.Label" String="Manager Phone"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Managers/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers">
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages" Path="DraftMessages"/>
+      </Annotations>
+      <Annotations Target="AdminService.EntityContainer/ReportingManagers">
+        <Annotation Term="Common.DraftRoot">
+          <Record Type="Common.DraftRootType">
+            <PropertyValue Property="ActivationAction" String="AdminService.draftActivate"/>
+            <PropertyValue Property="EditAction" String="AdminService.draftEdit"/>
+            <PropertyValue Property="PreparationAction" String="AdminService.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/reportingManagerId">
+        <Annotation Term="Common.Label" String="Reporting Manager ID"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/reportingManagerName">
+        <Annotation Term="Common.Label" String="Reporting Manager Name"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/reportingManagerEmail">
+        <Annotation Term="Common.Label" String="Reporting Manager Email"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+        <Annotation Term="Validation.Pattern" String="^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/reportingManagerDepartment">
+        <Annotation Term="Common.Label" String="Reporting Manager Department"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/reportingManagerDesignation">
+        <Annotation Term="Common.Label" String="Reporting Manager Designation"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/reportingManagerPhone">
+        <Annotation Term="Common.Label" String="Reporting Manager Phone"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.ReportingManagers/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients">
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages" Path="DraftMessages"/>
+      </Annotations>
+      <Annotations Target="AdminService.EntityContainer/Clients">
+        <Annotation Term="Common.DraftRoot">
+          <Record Type="Common.DraftRootType">
+            <PropertyValue Property="ActivationAction" String="AdminService.draftActivate"/>
+            <PropertyValue Property="EditAction" String="AdminService.draftEdit"/>
+            <PropertyValue Property="PreparationAction" String="AdminService.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/clientId">
+        <Annotation Term="Common.Label" String="Client ID"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/clientName">
+        <Annotation Term="Common.Label" String="Client Name"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/clientEmail">
+        <Annotation Term="Common.Label" String="Client Email"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+        <Annotation Term="Validation.Pattern" String="^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/clientCompany">
+        <Annotation Term="Common.Label" String="Client Company"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/clientProject">
+        <Annotation Term="Common.Label" String="Client Project"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/clientPhone">
+        <Annotation Term="Common.Label" String="Client Phone"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.Clients/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest">
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages" Path="DraftMessages"/>
+      </Annotations>
+      <Annotations Target="AdminService.EntityContainer/leaveRequest">
+        <Annotation Term="Common.DraftRoot">
+          <Record Type="Common.DraftRootType">
+            <PropertyValue Property="ActivationAction" String="AdminService.draftActivate"/>
+            <PropertyValue Property="EditAction" String="AdminService.draftEdit"/>
+            <PropertyValue Property="PreparationAction" String="AdminService.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/createdAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/createdBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/modifiedAt">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/modifiedBy">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/EmployeeId">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
+        <Annotation Term="Common.Label" String="Employee ID"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/LeaveType">
+        <Annotation Term="Common.Label" String="Leave Type"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/Description">
+        <Annotation Term="Common.Label" String="Description"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/StartDate">
+        <Annotation Term="Common.Label" String="Start Date"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/EndDate">
+        <Annotation Term="Common.Label" String="End Date"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/TotalDays">
+        <Annotation Term="Common.Label" String="Total days"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/LeadCommits">
+        <Annotation Term="Common.Label" String="Lead Comments"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/ReaminingLeaves">
+        <Annotation Term="Common.Label" String="Reamining Leaves"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/Status">
+        <Annotation Term="Common.Label" String="Status"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Draft"/>
+              <PropertyValue Property="Value" String="Draft"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Submit"/>
+              <PropertyValue Property="Value" String="Submit"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Approve"/>
+              <PropertyValue Property="Value" String="Approve"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="Reject"/>
+              <PropertyValue Property="Value" String="Reject"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.leaveRequest/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.DraftAdministrativeData">
+        <Annotation Term="Common.Label" String="{i18n>Draft_DraftAdministrativeData}"/>
+      </Annotations>
+      <Annotations Target="AdminService.DraftAdministrativeData/DraftUUID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>Draft_DraftUUID}"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="AdminService.DraftAdministrativeData/CreationDateTime">
+        <Annotation Term="Common.Label" String="{i18n>Draft_CreationDateTime}"/>
+      </Annotations>
+      <Annotations Target="AdminService.DraftAdministrativeData/CreatedByUser">
+        <Annotation Term="Common.Label" String="{i18n>Draft_CreatedByUser}"/>
+      </Annotations>
+      <Annotations Target="AdminService.DraftAdministrativeData/DraftIsCreatedByMe">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>Draft_DraftIsCreatedByMe}"/>
+      </Annotations>
+      <Annotations Target="AdminService.DraftAdministrativeData/LastChangeDateTime">
+        <Annotation Term="Common.Label" String="{i18n>Draft_LastChangeDateTime}"/>
+      </Annotations>
+      <Annotations Target="AdminService.DraftAdministrativeData/LastChangedByUser">
+        <Annotation Term="Common.Label" String="{i18n>Draft_LastChangedByUser}"/>
+      </Annotations>
+      <Annotations Target="AdminService.DraftAdministrativeData/InProcessByUser">
+        <Annotation Term="Common.Label" String="{i18n>Draft_InProcessByUser}"/>
+      </Annotations>
+      <Annotations Target="AdminService.DraftAdministrativeData/DraftIsProcessedByMe">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>Draft_DraftIsProcessedByMe}"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>
